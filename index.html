@@ -322,7 +322,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="stats">
         <div><b data-count="400">0</b><span data-vi="file thiết kế 2026" data-en="design files in 2026">file thiết kế 2026</span></div>
         <div><b data-count="102">0</b><span data-vi="tác phẩm trên site" data-en="works on this site">tác phẩm trên site</span></div>
-        <div><b data-count="12">0</b><span data-vi="tháng liên tục" data-en="months non-stop">tháng liên tục</span></div>
+        <div><b data-count="10">0</b><span data-vi="năm kinh nghiệm" data-en="years of experience">năm kinh nghiệm</span></div>
       </div>
     </div>
   </div>
@@ -453,17 +453,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
 
     <div style="margin-top:clamp(90px,10vw,150px)">
-      <div class="eyebrow" data-vi="Kinh nghiệm" data-en="Experience">Kinh nghiệm</div>
+      <div class="eyebrow" data-vi="Kinh nghiệm · 10+ năm" data-en="Experience · 10+ years">Kinh nghiệm · 10+ năm</div>
       <div class="timeline-x">
         <div class="row">
-          <div class="yr todo">20XX — 2026</div>
+          <div class="yr" data-vi="Hiện tại" data-en="Present">Hiện tại</div>
           <h4 data-vi="Trưởng phòng Thiết kế<small>Khangmedia</small>" data-en="Head of Design<small>Khangmedia</small>">Trưởng phòng Thiết kế<small>Khangmedia</small></h4>
           <p data-vi="Dẫn dắt phòng thiết kế cho các chiến dịch bất động sản; xây dựng quy trình sản xuất hình ảnh ứng dụng AI và hệ thống theo dõi công việc cho team." data-en="Leads the design department for real estate campaigns; built an AI-powered visual production workflow and a work-tracking system for the team.">Dẫn dắt phòng thiết kế cho các chiến dịch bất động sản; xây dựng quy trình sản xuất hình ảnh ứng dụng AI và hệ thống theo dõi công việc cho team.</p>
         </div>
         <div class="row">
-          <div class="yr todo">20XX — 20XX</div>
-          <h4 class="todo" data-vi="Vị trí trước đây<small>Tên công ty</small>" data-en="Previous role<small>Company name</small>">Vị trí trước đây<small>Tên công ty</small></h4>
-          <p class="todo" data-vi="Mô tả ngắn công việc và thành tích nổi bật." data-en="Short description of the role and key achievements.">Mô tả ngắn công việc và thành tích nổi bật.</p>
+          <div class="yr" data-vi="Trước đó" data-en="Previously">Trước đó</div>
+          <h4 data-vi="Trưởng phòng Sáng tạo &amp; Thương hiệu" data-en="Head of Creative &amp; Brand">Trưởng phòng Sáng tạo &amp; Thương hiệu</h4>
+          <p data-vi="Phụ trách định hướng sáng tạo và quản lý hình ảnh thương hiệu." data-en="Led creative direction and managed the brand's visual identity.">Phụ trách định hướng sáng tạo và quản lý hình ảnh thương hiệu.</p>
         </div>
       </div>
     </div>
@@ -830,7 +830,7 @@ function setupScroll(){
   /* marquee */
   gsap.to("#marq",{xPercent:-25,ease:"none",scrollTrigger:{trigger:"#contact",start:"top bottom",end:"bottom top",scrub:.5}});
   /* hero stats */
-  $$("[data-count]").forEach(b=>{ const o={v:0}; gsap.to(o,{v:+b.dataset.count,duration:2.2,ease:"expo.out",delay:.9,onUpdate:()=>b.textContent=Math.round(o.v)+(b.dataset.count==="400"?"+":"")}); });
+  $$("[data-count]").forEach(b=>{ const o={v:0}; gsap.to(o,{v:+b.dataset.count,duration:2.2,ease:"expo.out",delay:.9,onUpdate:()=>b.textContent=Math.round(o.v)+(b.dataset.count==="400"||b.dataset.count==="10"?"+":"")}); });
   /* fade-up for caps/rows */
   if(!reduce) $$(".cap,.row,.prow,.vcard").forEach(el=>gsap.from(el,{opacity:0,y:50,duration:1.1,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 90%",once:true}}));
 }
