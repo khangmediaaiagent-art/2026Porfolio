@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio 2026 của Trần Gia Khang, Trưởng phòng Thiết kế: 100+ tác phẩm truyền thông bất động sản cao cấp.">
 <meta property="og:title" content="Trần Gia Khang — Portfolio 2026">
 <meta property="og:description" content="Key visual, social, ấn phẩm in, sự kiện và motion cho các dự án bất động sản.">
-<meta property="og:image" content="assets/img/w017.webp">
+<meta property="og:image" content="assets/video/legacy-film.webp">
 <meta name="theme-color" content="#0d0d0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -288,6 +288,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div id="cursor"><span></span></div>
 <div id="peek"></div>
 
+<script>setTimeout(function(){var l=document.getElementById("loader");if(l&&!window.gsap){l.style.display="none"}},5000)</script>
 <div id="loader">
   <div class="top"><span>Trần Gia Khang</span><span data-vi="Portfolio 2026 · đang tải" data-en="Portfolio 2026 · loading">Portfolio 2026 · đang tải</span></div>
   <div class="count" id="count">0</div>
@@ -376,24 +377,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <div class="reel">
       <div class="vcard main" data-film="assets/video/legacy-film.mp4" data-cursor="play">
-        <video muted loop playsinline preload="none" poster="assets/video/legacy-loop.jpg" data-src="assets/video/legacy-loop.mp4"></video>
+        <video muted loop playsinline preload="none" poster="assets/video/legacy-loop.webp" data-src="assets/video/legacy-loop.mp4"></video>
         <span class="badge">Legacy 66 · 2026</span>
         <div class="meta"><div><b data-vi="Tài sản định danh giữa trung tâm" data-en="A defining asset in the city centre">Tài sản định danh giữa trung tâm</b><span data-vi="Phim dự án · 61 giây · bấm để xem có tiếng" data-en="Project film · 61s · click to watch with sound">Phim dự án · 61 giây · bấm để xem có tiếng</span></div><div class="play">▶</div></div>
       </div>
       <div class="side">
         <div class="vcard" data-film="assets/video/doanhnhan.mp4" data-cursor="play">
-          <video muted loop playsinline preload="none" poster="assets/video/doanhnhan.jpg" data-src="assets/video/doanhnhan.mp4"></video>
+          <video muted loop playsinline preload="none" poster="assets/video/doanhnhan.webp" data-src="assets/video/doanhnhan.mp4"></video>
           <span class="badge" data-vi="Động · 9:16" data-en="Motion · 9:16">Động · 9:16</span>
           <div class="meta"><div><b data-vi="Ngày Doanh nhân 13.10" data-en="Entrepreneurs' Day">Ngày Doanh nhân 13.10</b></div></div>
         </div>
         <div class="vcard" data-film="assets/video/kling.mp4" data-cursor="play">
-          <video muted loop playsinline preload="none" poster="assets/video/kling.jpg" data-src="assets/video/kling.mp4" style="object-position:30% 50%"></video>
+          <video muted loop playsinline preload="none" poster="assets/video/kling.webp" data-src="assets/video/kling.mp4" style="object-position:30% 50%"></video>
           <span class="badge">AI · Kling</span>
           <div class="meta"><div><b>Hundred Billion Award</b></div></div>
         </div>
       </div>
       <div class="vcard wide" data-film="assets/video/hopluc.mp4" data-cursor="play">
-        <video muted loop playsinline preload="none" poster="assets/video/hopluc.jpg" data-src="assets/video/hopluc.mp4"></video>
+        <video muted loop playsinline preload="none" poster="assets/video/hopluc.webp" data-src="assets/video/hopluc.mp4"></video>
         <span class="badge">AI · Magnific</span>
         <div class="meta"><div><b data-vi="Hợp lực 68: LED ra mắt chiến dịch" data-en="Unite 68: campaign launch LED">Hợp lực 68: LED ra mắt chiến dịch</b></div></div>
       </div>
@@ -535,6 +536,7 @@ try { lang = localStorage.getItem("tgk-lang") || "vi"; } catch(e){}
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const T = w => w[lang];
 const src = (w,big)=>`assets/img/${w.id}${big?"":"-s"}.webp`;
+const tiny = w=>`assets/img/${w.id}-t.webp`;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const touch = matchMedia("(hover: none)").matches;
 gsap.registerPlugin(ScrollTrigger);
@@ -599,7 +601,7 @@ function splitText(el, html){
     const col=document.createElement("div"); col.className="col";
     col.style.animationDuration = (50+c*7)+"s";
     const picks=[]; for(let i=0;i<6;i++) picks.push(pool[(c*6+i*5+c)%pool.length]);
-    [...picks,...picks].forEach(w=>{const im=new Image(); im.src=src(w); im.alt=""; im.decoding="async"; col.appendChild(im)});
+    [...picks,...picks].forEach(w=>{const im=new Image(); im.src=tiny(w); im.alt=""; im.decoding="async"; col.appendChild(im)});
     wall.appendChild(col);
   }
   if(!touch && !reduce) addEventListener("pointermove",e=>{
@@ -626,7 +628,7 @@ const Explore = (()=>{
         const w=list[k++%list.length]; const h=Math.round(cw*w.h/w.w);
         const el=document.createElement("div"); el.className="tile"; el.dataset.cursor="view"; el.dataset.id=w.id;
         el.style.width=cw+"px"; el.style.height=h+"px";
-        const im=new Image(); im.src=src(w); im.alt=w.vi; im.loading="lazy"; im.decoding="async"; el.appendChild(im);
+        const im=new Image(); im.src=tiny(w); im.alt=w.vi; im.loading="lazy"; im.decoding="async"; el.appendChild(im);
         board.appendChild(el);
         tiles.push({el,x:c*(cw+gap)+(c%2?0:0),y:colH[c]+(c%2?-cw*.45:0),c,h});
         colH[c]+=h+gap;
@@ -743,7 +745,7 @@ function renderGrid(animate){
 const lb=$("#lb"), view=$("#lbview"), lbImg=view.querySelector("img");
 let LIST=[], idx=0, zoom=false;
 function openLB(list,i){ LIST=list; idx=i; zoom=false; view.classList.remove("zoom"); lb.classList.add("open"); lockScroll(true);
-  $("#lbthumbs").innerHTML = LIST.map((w,j)=>`<img src="${src(w)}" data-j="${j}" alt="">`).join(""); showLB(0); }
+  $("#lbthumbs").innerHTML = LIST.map((w,j)=>`<img src="${tiny(w)}" data-j="${j}" alt="" loading="lazy">`).join(""); showLB(0); }
 function showLB(dir){
   const w=LIST[idx]; setZoom(false);
   if(dir && !reduce) gsap.fromTo(lbImg,{x:dir*60,opacity:0},{x:0,opacity:1,duration:.5,ease:"expo.out"});
