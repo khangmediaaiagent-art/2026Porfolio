@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trần Gia Khang — Portfolio 2026</title>
+<meta name="description" content="Portfolio 2026 của Trần Gia Khang, Trưởng phòng Thiết kế: 100+ tác phẩm truyền thông bất động sản cao cấp.">
+<meta property="og:title" content="Trần Gia Khang — Portfolio 2026">
+<meta property="og:description" content="Key visual, social, ấn phẩm in, sự kiện và motion cho các dự án bất động sản.">
+<meta property="og:image" content="assets/img/w017.webp">
+<meta name="theme-color" content="#0d0d0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/gilroy-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/gilroy-light-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"SVN-Gilroy";src:url(assets/fonts/gilroy-light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Gilroy";src:url(assets/fonts/gilroy-light-italic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"SVN-Gilroy";src:url(assets/fonts/gilroy-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Gilroy";src:url(assets/fonts/gilroy-medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Gilroy";src:url(assets/fonts/gilroy-medium-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"SVN-Gilroy";src:url(assets/fonts/gilroy-semibold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"SVN-Gilroy";src:url(assets/fonts/gilroy-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{
+  --bg:#0d0d0b; --bg2:#151512; --line:#2a2925; --ink:#efe9dd; --muted:#9b968b; --gold:#c9a96e; --gold2:#e6cf9b;
+  --serif:"SVN-Gilroy","Be Vietnam Pro",system-ui,sans-serif; --sans:"Be Vietnam Pro",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px); --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:#111}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1;letter-spacing:-.035em}
+em{font-style:italic;font-weight:300;color:var(--gold);letter-spacing:-.02em}
+h1 em,h2 em{padding-right:.04em}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;will-change:transform}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad)}
+#loader .top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+#loader .count{font-family:var(--serif);font-weight:300;letter-spacing:-.05em;font-size:clamp(90px,18vw,260px);line-height:.85;align-self:flex-end}
+#loader .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);width:0}
+
+/* cursor */
+#cursor{position:fixed;left:0;top:0;z-index:150;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);mix-blend-mode:difference;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s}
+#cursor span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#111;opacity:0;transition:opacity .2s}
+#cursor.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--gold2);mix-blend-mode:normal}
+#cursor.big span{opacity:1}
+@media (hover:none){#cursor{display:none}}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:80;mix-blend-mode:difference}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.mark{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.02em}
+.links{display:flex;gap:30px;align-items:center;font-size:14px}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px;font-size:12px;font-weight:500}
+.lang button{padding:5px 12px;border-radius:99px;opacity:.6}
+.lang button.on{background:#fff;color:#000;opacity:1}
+.progress{position:fixed;left:0;top:0;height:2px;background:var(--gold);z-index:81;width:100%;transform-origin:left;transform:scaleX(0)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.wall{position:absolute;inset:-20% -10%;display:flex;gap:18px;transform:perspective(1400px) rotateX(18deg) rotateZ(-10deg);opacity:.55}
+.wall .col{flex:1;display:flex;flex-direction:column;gap:18px;animation:up 60s linear infinite}
+.wall .col:nth-child(even){animation-name:down}
+.wall .col img{width:100%;border-radius:4px}
+@keyframes up{to{transform:translateY(-50%)}}
+@keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(13,13,11,.55),rgba(13,13,11,.92) 70%),linear-gradient(transparent 60%,var(--bg))}
+.hero .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vh,90px)}
+.h-eye{margin-bottom:clamp(18px,2.4vw,34px)}
+.hero h1 .l1,.hero h1 .l2{display:block}
+.hero h1 .l2{margin-top:-.02em}
+.hero h1{font-size:clamp(60px,11.5vw,196px);line-height:.9;letter-spacing:-.045em}
+.hero h1 .l2{display:block;padding-left:clamp(0px,9vw,160px)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:40px;flex-wrap:wrap}
+.hero-foot p{max-width:470px;color:#cfc9bd;font-size:clamp(15px,1.2vw,18px)}
+.stats{display:flex;gap:clamp(24px,4vw,64px)}
+.stats b{display:block;font-family:var(--serif);font-weight:500;letter-spacing:-.03em;font-size:clamp(36px,4vw,60px);line-height:1}
+.stats span{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.scroll-hint{position:absolute;right:var(--pad);top:50%;writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);z-index:2}
+
+section{position:relative}
+.sec{padding:clamp(90px,12vw,170px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(40px,5vw,70px);flex-wrap:wrap}
+.sec-head h2{font-size:clamp(44px,6.2vw,104px);margin-top:18px}
+.sec-head p{max-width:420px;color:var(--muted)}
+
+/* explore canvas */
+#explore{height:100svh;overflow:hidden;background:var(--bg2);cursor:grab;touch-action:pan-y;user-select:none}
+#explore.drag{cursor:grabbing}
+#explore .board{position:absolute;inset:0;transition:transform .6s var(--ease)}
+#explore.drag .board{transform:scale(.94)}
+#explore .tile{position:absolute;left:0;top:0;border-radius:4px;overflow:hidden;will-change:transform;background:#222}
+#explore .tile img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .6s var(--ease),filter .4s}
+#explore .tile:hover img{transform:scale(1.06)}
+#explore .hud{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:96px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#explore .hud h2{font-size:clamp(40px,5.5vw,88px);text-shadow:0 4px 40px rgba(0,0,0,.6)}
+#explore .hud .hint{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink);background:rgba(13,13,11,.7);backdrop-filter:blur(10px);padding:10px 16px;border-radius:99px;border:1px solid var(--line)}
+#explore::before,#explore::after{content:"";position:absolute;left:0;right:0;height:180px;z-index:2;pointer-events:none}
+#explore::before{top:0;height:300px;background:linear-gradient(rgba(21,21,18,.96),rgba(21,21,18,.7) 50%,transparent)}
+#explore::after{bottom:0;background:linear-gradient(transparent,var(--bg2))}
+
+/* timeline (legacy) */
+#timeline{overflow:hidden}
+#timeline .pin{height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:76px}
+#timeline .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:0 var(--pad);margin-bottom:34px;flex-wrap:wrap}
+#timeline h2{font-size:clamp(40px,5.4vw,90px)}
+#timeline .top p{max-width:480px;color:var(--muted);font-size:15px}
+.track{display:flex;gap:56px;padding:0 var(--pad);will-change:transform;width:max-content}
+.month{display:flex;flex-direction:column;gap:16px}
+.month .lbl{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.month .lbl b{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--gold)}
+.month .lbl span{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.month .items{display:flex;gap:14px;align-items:flex-end}
+.month figure{height:min(48svh,500px);border-radius:4px;overflow:hidden;cursor:zoom-in;flex:none;position:relative}
+.month figure img{height:100%;width:auto;transition:transform .8s var(--ease)}
+.month figure:hover img{transform:scale(1.04)}
+.tl-progress{margin:30px var(--pad) 0;height:1px;background:var(--line);position:relative}
+.tl-progress i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);width:100%;transform-origin:left;transform:scaleX(0)}
+
+/* layers */
+#layers .pin{height:100svh;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:clamp(20px,4vw,60px);padding:0 var(--pad);max-width:1440px;margin:0 auto}
+#layers h2{font-size:clamp(40px,5vw,80px);margin:18px 0 22px}
+#layers .copy p{color:var(--muted);max-width:440px}
+.llist{list-style:none;margin-top:34px;border-top:1px solid var(--line)}
+.llist li{display:flex;gap:18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted);transition:color .3s,padding .4s var(--ease)}
+.llist li b{font-family:var(--serif);font-weight:400;color:var(--gold);font-size:14px;width:26px}
+.llist li.on{color:var(--ink);padding-left:10px}
+.stage{position:relative;height:min(78svh,760px);perspective:2200px;display:grid;place-items:center}
+.stack{position:relative;height:100%;aspect-ratio:4/5;transform-style:preserve-3d}
+.stack img{position:absolute;inset:0;width:100%;height:100%;border-radius:4px}
+.stack img.plate{outline:1px solid rgba(230,207,155,.0)}
+.stack img.final{opacity:0}
+.stack .tag{position:absolute;right:-24px;font-size:15px!important;transform:translateX(100%);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);white-space:nowrap;opacity:0}
+
+/* reel */
+.reel{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:18px}
+.vcard{position:relative;border-radius:6px;overflow:hidden;background:#000;cursor:pointer}
+.vcard video,.vcard img{width:100%;height:100%;object-fit:cover}
+.vcard .meta{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.82));display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.vcard .meta b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,28px);display:block;line-height:1.15}
+.vcard .meta span{font-size:12px;color:var(--muted)}
+.vcard .play{width:64px;height:64px;border-radius:50%;background:var(--gold2);color:#111;display:grid;place-items:center;flex:none;font-size:20px;transition:transform .4s var(--ease)}
+.vcard:hover .play{transform:scale(1.12)}
+.vcard.main{grid-row:span 2;aspect-ratio:16/10}
+.reel .side{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.reel .side .vcard{aspect-ratio:9/14}
+.reel .wide{aspect-ratio:16/9}
+.badge{position:absolute;top:14px;left:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(13,13,11,.75);backdrop-filter:blur(6px);padding:6px 10px;border-radius:99px;border:1px solid var(--line)}
+
+/* projects index */
+.plist{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:70px 1.4fr 1fr 120px;align-items:center;gap:20px;padding:28px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.prow .n{font-family:var(--serif);color:var(--gold)}
+.prow h3{font-size:clamp(30px,4vw,62px);font-weight:500;transition:transform .6s var(--ease),color .3s}
+.prow .k{color:var(--muted);font-size:14px}
+.prow .c{text-align:right;font-family:var(--serif);font-size:24px}
+.prow:hover h3{transform:translateX(18px);color:var(--gold2)}
+#peek{position:fixed;left:0;top:0;width:260px;aspect-ratio:4/5;pointer-events:none;z-index:70;border-radius:4px;overflow:hidden;opacity:0;transform:scale(.7);transition:opacity .3s,transform .4s var(--ease)}
+#peek.on{opacity:1;transform:scale(1)}
+#peek img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:opacity .35s}
+
+/* gallery */
+.gbar{position:sticky;top:0;z-index:30;background:rgba(13,13,11,.92);backdrop-filter:blur(14px);padding:86px 0 16px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips+.chips{margin-top:8px}
+.chips button{padding:8px 16px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--muted);transition:all .25s}
+.chips button:hover{color:var(--ink);border-color:#55524a}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button sup{font-size:10px;margin-left:4px;opacity:.7}
+.months{display:flex;gap:6px;align-items:flex-end;height:64px;margin-top:16px}
+.months button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:11px;color:var(--muted)}
+.months button i{display:block;width:100%;max-width:46px;background:#34322c;border-radius:2px;transition:background .25s,height .6s var(--ease)}
+.months button:hover i{background:#6b6656}
+.months button.on i{background:var(--gold)}
+.months button.on{color:var(--ink)}
+.gmeta{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--muted)}
+.gmeta button{text-decoration:underline;text-underline-offset:3px}
+.grid{columns:4 230px;column-gap:14px}
+.grid figure{break-inside:avoid;margin-bottom:14px;border-radius:4px;overflow:hidden;cursor:zoom-in;position:relative;background:#1c1b18}
+.grid figure img{width:100%;height:auto;transition:transform .8s var(--ease)}
+.grid figure:hover img{transform:scale(1.045)}
+.grid figcaption{position:absolute;inset:auto 0 0;padding:44px 14px 12px;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;transform:translateY(8px);transition:all .35s var(--ease)}
+.grid figcaption span{display:block;font-size:11px;color:var(--gold2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.grid figure:hover figcaption{opacity:1;transform:none}
+.grid figure.hide{display:none}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,110px)}
+.about h2{font-size:clamp(44px,5.6vw,92px);margin-top:18px}
+.about .body p{font-size:18px;color:#cfc9bd;margin-bottom:22px}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:70px}
+.cap{background:var(--bg);padding:30px;transition:background .4s}
+.cap:hover{background:#1a1916}
+.cap b{font-family:var(--serif);font-weight:400;font-size:24px;display:block;margin-bottom:10px}
+.cap p{font-size:14px;color:var(--muted)}
+.cap i{display:block;font-style:normal;font-size:12px;color:var(--gold);margin-bottom:22px;font-family:var(--serif)}
+.timeline-x{border-top:1px solid var(--line);margin-top:20px}
+.row{display:grid;grid-template-columns:200px 1fr 1.2fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--line)}
+.row .yr{color:var(--gold);font-size:14px;font-weight:500}
+.row h4{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.2}
+.row h4 small{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:6px}
+.row p{color:var(--muted);font-size:15px}
+.todo{outline:1px dashed #8a6d3b;outline-offset:3px;border-radius:2px}
+
+/* contact */
+#contact{overflow:hidden;padding:clamp(90px,12vw,170px) 0 0}
+.marq{display:flex;white-space:nowrap;font-family:var(--serif);font-weight:600;letter-spacing:-.04em;font-size:clamp(70px,13vw,220px);line-height:1;gap:.5em;will-change:transform}
+.marq span{display:inline-flex;gap:.5em;align-items:center}
+.marq em{font-size:.5em}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:80px;padding:40px 0;border-top:1px solid var(--line)}
+.contact-grid span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:99px;font-size:14px;font-weight:500;border:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
+.btn.primary{background:var(--gold);color:#16130c;border-color:var(--gold)}
+.btn:not(.primary):hover{border-color:var(--ink)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:50px}
+footer{padding:28px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:120;background:rgba(8,8,7,.97);display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb .view{flex:1;position:relative;overflow:hidden;display:grid;place-items:center;cursor:zoom-in;touch-action:none}
+.lb .view.zoom{cursor:zoom-out}
+.lb .view img{max-width:min(92vw,1700px);max-height:calc(100svh - 190px);object-fit:contain;transition:transform .45s var(--ease),opacity .3s;user-select:none;-webkit-user-drag:none}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);gap:20px}
+.lb .lbcap b{font-family:var(--serif);font-weight:400;font-size:20px;display:block}
+.lb .lbcap span{font-size:12px;color:var(--muted)}
+.lb .ctrl{display:flex;gap:8px;align-items:center}
+.lb .ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid #3a3933;display:grid;place-items:center;font-size:17px;background:rgba(20,20,18,.6)}
+.lb .ctrl button:hover{border-color:var(--ink)}
+.lb .ctrl .ct{font-size:13px;color:var(--muted);min-width:70px;text-align:center}
+.lb .thumbs{display:flex;gap:6px;overflow-x:auto;padding:0 var(--pad) 16px;scrollbar-width:none}
+.lb .thumbs::-webkit-scrollbar{display:none}
+.lb .thumbs img{height:54px;width:auto;border-radius:2px;opacity:.35;cursor:pointer;transition:opacity .2s;flex:none}
+.lb .thumbs img.on{opacity:1;outline:1px solid var(--gold2)}
+.vmodal{position:fixed;inset:0;z-index:125;background:rgba(0,0,0,.94);display:none;place-items:center;padding:var(--pad)}
+.vmodal.open{display:grid}
+.vmodal video{max-width:min(94vw,1500px);max-height:86svh;border-radius:6px}
+.vmodal .x{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;border:1px solid #444;display:grid;place-items:center}
+
+@media (max-width:900px){
+  .links a{display:none}
+  .hero h1 .l2{padding-left:0}
+  .scroll-hint{display:none}
+  #layers .pin{grid-template-columns:1fr;align-content:center;gap:16px}
+  #layers .copy p,.llist{display:none}
+  .stage{height:46svh}
+  .reel{grid-template-columns:1fr}
+  .vcard.main{grid-row:auto}
+  .prow{grid-template-columns:40px 1fr 60px}
+  .prow .k{display:none}
+  .about,.caps{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:8px}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .grid{columns:2 140px;column-gap:8px}
+  .grid figure{margin-bottom:8px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none}
+  .gbar{padding-top:76px}
+  .month figure{height:44svh}
+  .lb .ctrl .zb{display:none}
+  #explore .hud .hint{display:none}
+  #explore .hud{top:84px}
+}
+@media (prefers-reduced-motion:reduce){.wall .col,.grain{animation:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="progress" id="progress"></div>
+<div id="cursor"><span></span></div>
+<div id="peek"></div>
+
+<div id="loader">
+  <div class="top"><span>Trần Gia Khang</span><span data-vi="Portfolio 2026 · đang tải" data-en="Portfolio 2026 · loading">Portfolio 2026 · đang tải</span></div>
+  <div class="count" id="count">0</div>
+  <div class="bar" id="lbar"></div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="mark">T.G.K</a>
+    <div class="links">
+      <a href="#explore" data-vi="Khám phá" data-en="Explore">Khám phá</a>
+      <a href="#projects" data-vi="Dự án" data-en="Projects">Dự án</a>
+      <a href="#archive" data-vi="Thư viện" data-en="Archive">Thư viện</a>
+      <a href="#about" data-vi="Giới thiệu" data-en="About">Giới thiệu</a>
+      <a href="#contact" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+      <div class="lang"><button data-lang="vi" class="on">VI</button><button data-lang="en">EN</button></div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wall" id="wall"></div>
+  <div class="wrap inner">
+    <div class="eyebrow h-eye" data-vi="Portfolio 2026 · Trưởng phòng Thiết kế" data-en="Portfolio 2026 · Head of Design">Portfolio 2026 · Trưởng phòng Thiết kế</div>
+    <h1 class="h-title"><span class="l1"><em>Trần Gia</em></span><span class="l2">Khang</span></h1>
+    <div class="hero-foot">
+      <p class="h-lead" data-vi="Tôi biến câu chuyện của từng dự án bất động sản thành một hệ thống hình ảnh nhất quán: key visual, social, ấn phẩm in, sự kiện và motion, sản xuất nhanh hơn nhờ quy trình AI cho cả team."
+         data-en="I turn each real estate project's story into one consistent visual system: key visuals, social, print, events and motion, produced faster through an AI workflow built for the whole team.">Tôi biến câu chuyện của từng dự án bất động sản thành một hệ thống hình ảnh nhất quán: key visual, social, ấn phẩm in, sự kiện và motion, sản xuất nhanh hơn nhờ quy trình AI cho cả team.</p>
+      <div class="stats">
+        <div><b data-count="400">0</b><span data-vi="file thiết kế 2026" data-en="design files in 2026">file thiết kế 2026</span></div>
+        <div><b data-count="102">0</b><span data-vi="tác phẩm trên site" data-en="works on this site">tác phẩm trên site</span></div>
+        <div><b data-count="12">0</b><span data-vi="tháng liên tục" data-en="months non-stop">tháng liên tục</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" data-vi="Cuộn xuống" data-en="Scroll">Cuộn xuống</div>
+</header>
+
+<section id="explore" data-cursor="drag">
+  <div class="board" id="board"></div>
+  <div class="hud">
+    <div>
+      <div class="eyebrow" data-vi="Toàn bộ tác phẩm" data-en="Everything at once">Toàn bộ tác phẩm</div>
+      <h2 data-vi="Kéo để <em>khám phá</em>" data-en="Drag to <em>explore</em>">Kéo để <em>khám phá</em></h2>
+    </div>
+    <div class="hint">✥ <span data-vi="Kéo theo mọi hướng · bấm để xem lớn" data-en="Drag in any direction · click to enlarge">Kéo theo mọi hướng · bấm để xem lớn</span></div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="pin">
+    <div class="top">
+      <div>
+        <div class="eyebrow" data-vi="Dự án trọng điểm · Legacy 66" data-en="Flagship project · Legacy 66">Dự án trọng điểm · Legacy 66</div>
+        <h2 data-vi="10 tháng, <em>một câu chuyện</em>" data-en="10 months, <em>one story</em>">10 tháng, <em>một câu chuyện</em></h2>
+      </div>
+      <p data-vi="Từ teaser và nhận booking (03/2026), qua mở bán 20/06, đến chuỗi bài theo từng chân dung khách hàng: nhà đầu tư, gia đình trẻ, cư dân quốc tế và y bác sĩ. Cuộn để đi qua từng tháng."
+         data-en="From the teaser and booking launch (03/2026), through the 20/06 sales launch, to series for each buyer persona: investors, young families, global residents and medical professionals. Scroll through it month by month.">Từ teaser và nhận booking (03/2026), qua mở bán 20/06, đến chuỗi bài theo từng chân dung khách hàng: nhà đầu tư, gia đình trẻ, cư dân quốc tế và y bác sĩ. Cuộn để đi qua từng tháng.</p>
+    </div>
+    <div class="track" id="track"></div>
+    <div class="tl-progress"><i id="tlp"></i></div>
+  </div>
+</section>
+
+<section id="layers">
+  <div class="pin">
+    <div class="copy">
+      <div class="eyebrow" data-vi="Giải phẫu một poster" data-en="Anatomy of a poster">Giải phẫu một poster</div>
+      <h2 data-vi="Bên trong <em>file PSD</em>" data-en="Inside the <em>PSD</em>">Bên trong <em>file PSD</em></h2>
+      <p data-vi="“Song lộc giữa lòng di sản” (10/2026) được bóc trực tiếp từ file Photoshop gốc: 20 layer gom thành 5 lớp. Phối cảnh và tàu metro được dựng bằng AI rồi xử lý ánh sáng, ghép và dàn trang thủ công."
+         data-en="“Double fortune at the heart of heritage” (10/2026), pulled straight from the original Photoshop file: 20 layers grouped into 5 plates. The render and metro were generated with AI, then relit, composited and laid out by hand.">“Song lộc giữa lòng di sản” (10/2026) được bóc trực tiếp từ file Photoshop gốc: 20 layer gom thành 5 lớp. Phối cảnh và tàu metro được dựng bằng AI rồi xử lý ánh sáng, ghép và dàn trang thủ công.</p>
+      <ol class="llist" id="llist"></ol>
+    </div>
+    <div class="stage"><div class="stack" id="stack"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="motion">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-vi="Motion & AI video" data-en="Motion & AI video">Motion &amp; AI video</div>
+        <h2 class="split" data-vi="Hình ảnh <em>chuyển động</em>" data-en="Images in <em>motion</em>">Hình ảnh <em>chuyển động</em></h2>
+      </div>
+      <p data-vi="Phim dự án, key visual động cho màn LED và clip dựng bằng công cụ AI (Kling, Magnific) cho các chiến dịch nội bộ." data-en="Project films, animated key visuals for LED screens, and clips built with AI tools (Kling, Magnific) for internal campaigns.">Phim dự án, key visual động cho màn LED và clip dựng bằng công cụ AI (Kling, Magnific) cho các chiến dịch nội bộ.</p>
+    </div>
+    <div class="reel">
+      <div class="vcard main" data-film="assets/video/legacy-film.mp4" data-cursor="play">
+        <video muted loop playsinline preload="none" poster="assets/video/legacy-loop.jpg" data-src="assets/video/legacy-loop.mp4"></video>
+        <span class="badge">Legacy 66 · 2026</span>
+        <div class="meta"><div><b data-vi="Tài sản định danh giữa trung tâm" data-en="A defining asset in the city centre">Tài sản định danh giữa trung tâm</b><span data-vi="Phim dự án · 61 giây · bấm để xem có tiếng" data-en="Project film · 61s · click to watch with sound">Phim dự án · 61 giây · bấm để xem có tiếng</span></div><div class="play">▶</div></div>
+      </div>
+      <div class="side">
+        <div class="vcard" data-film="assets/video/doanhnhan.mp4" data-cursor="play">
+          <video muted loop playsinline preload="none" poster="assets/video/doanhnhan.jpg" data-src="assets/video/doanhnhan.mp4"></video>
+          <span class="badge" data-vi="Động · 9:16" data-en="Motion · 9:16">Động · 9:16</span>
+          <div class="meta"><div><b data-vi="Ngày Doanh nhân 13.10" data-en="Entrepreneurs' Day">Ngày Doanh nhân 13.10</b></div></div>
+        </div>
+        <div class="vcard" data-film="assets/video/kling.mp4" data-cursor="play">
+          <video muted loop playsinline preload="none" poster="assets/video/kling.jpg" data-src="assets/video/kling.mp4" style="object-position:30% 50%"></video>
+          <span class="badge">AI · Kling</span>
+          <div class="meta"><div><b>Hundred Billion Award</b></div></div>
+        </div>
+      </div>
+      <div class="vcard wide" data-film="assets/video/hopluc.mp4" data-cursor="play">
+        <video muted loop playsinline preload="none" poster="assets/video/hopluc.jpg" data-src="assets/video/hopluc.mp4"></video>
+        <span class="badge">AI · Magnific</span>
+        <div class="meta"><div><b data-vi="Hợp lực 68: LED ra mắt chiến dịch" data-en="Unite 68: campaign launch LED">Hợp lực 68: LED ra mắt chiến dịch</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-vi="Dự án 2026" data-en="2026 projects">Dự án 2026</div>
+        <h2 class="split" data-vi="Chọn một <em>dự án</em>" data-en="Pick a <em>project</em>">Chọn một <em>dự án</em></h2>
+      </div>
+      <p data-vi="Rê chuột để xem trước, bấm để mở toàn bộ tác phẩm của dự án đó trong thư viện." data-en="Hover to preview, click to open all of that project's work in the archive.">Rê chuột để xem trước, bấm để mở toàn bộ tác phẩm của dự án đó trong thư viện.</p>
+    </div>
+    <div class="plist" id="plist"></div>
+  </div>
+</section>
+
+<section id="archive" style="padding-bottom:clamp(90px,12vw,170px)">
+  <div class="gbar">
+    <div class="wrap">
+      <div class="chips" id="fp"></div>
+      <div class="chips" id="ft"></div>
+      <div class="months" id="fm"></div>
+      <div class="gmeta"><span id="gcount"></span><button id="greset" data-vi="Bỏ lọc" data-en="Clear filters">Bỏ lọc</button></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="grid" id="grid"></div></div>
+</section>
+
+<section class="sec" id="about" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <div class="eyebrow" data-vi="Giới thiệu" data-en="About">Giới thiệu</div>
+        <h2 class="split" data-vi="Thiết kế để <em>bán được</em>, không chỉ để đẹp." data-en="Design that <em>sells</em>, not just design that looks good.">Thiết kế để <em>bán được</em>, không chỉ để đẹp.</h2>
+      </div>
+      <div class="body">
+        <p data-vi="Tôi dẫn dắt phòng thiết kế phục vụ marketing bất động sản: dựng concept cho từng dự án, triển khai hàng trăm ấn phẩm mỗi năm và giữ nhận diện nhất quán qua mọi điểm chạm, từ bài đăng social đến standee, booth, màn LED và billboard."
+           data-en="I lead a design department serving real estate marketing: building a concept for each project, shipping hundreds of assets a year and keeping the identity consistent across every touchpoint, from social posts to standees, booths, LED screens and billboards.">Tôi dẫn dắt phòng thiết kế phục vụ marketing bất động sản: dựng concept cho từng dự án, triển khai hàng trăm ấn phẩm mỗi năm và giữ nhận diện nhất quán qua mọi điểm chạm, từ bài đăng social đến standee, booth, màn LED và billboard.</p>
+        <p data-vi="Thế mạnh của tôi là kết hợp tư duy chiến dịch với công cụ AI. Tôi xây dựng thư viện prompt, SOP và quy trình sản xuất hình ảnh, video bằng AI để cả team ra sản phẩm nhanh hơn mà vẫn đúng chuẩn thương hiệu."
+           data-en="My strength is pairing campaign thinking with AI tools. I build prompt libraries, SOPs and AI image and video workflows so the whole team ships faster while staying on brand.">Thế mạnh của tôi là kết hợp tư duy chiến dịch với công cụ AI. Tôi xây dựng thư viện prompt, SOP và quy trình sản xuất hình ảnh, video bằng AI để cả team ra sản phẩm nhanh hơn mà vẫn đúng chuẩn thương hiệu.</p>
+      </div>
+    </div>
+    <div class="caps">
+      <div class="cap"><i>01</i><b data-vi="Key visual &amp; Social" data-en="Key visual &amp; Social">Key visual &amp; Social</b><p data-vi="Concept theo từng giai đoạn bán hàng, chuỗi bài theo chân dung khách hàng." data-en="Concepts for each sales phase, post series built around buyer personas.">Concept theo từng giai đoạn bán hàng, chuỗi bài theo chân dung khách hàng.</p></div>
+      <div class="cap"><i>02</i><b data-vi="Ấn phẩm in &amp; OOH" data-en="Print &amp; OOH">Ấn phẩm in &amp; OOH</b><p data-vi="Leaflet, tờ rơi, thư ngỏ, thiệp mời, standee, billboard tòa nhà." data-en="Leaflets, flyers, letters, invitations, standees, building billboards.">Leaflet, tờ rơi, thư ngỏ, thiệp mời, standee, billboard tòa nhà.</p></div>
+      <div class="cap"><i>03</i><b data-vi="Sự kiện &amp; LED" data-en="Events &amp; LED">Sự kiện &amp; LED</b><p data-vi="Booth, backdrop, màn LED cho kick-off, training, lễ ký kết." data-en="Booths, backdrops and LED screens for kick-offs, trainings, signings.">Booth, backdrop, màn LED cho kick-off, training, lễ ký kết.</p></div>
+      <div class="cap"><i>04</i><b data-vi="Employer branding" data-en="Employer branding">Employer branding</b><p data-vi="Tuyển dụng, thi đua, vinh danh, truyền thông nội bộ." data-en="Recruitment, sales contests, recognition, internal comms.">Tuyển dụng, thi đua, vinh danh, truyền thông nội bộ.</p></div>
+      <div class="cap"><i>05</i><b data-vi="AI workflow" data-en="AI workflow">AI workflow</b><p>Midjourney, Flux, Imagen, Magnific, Kling, Weavy, ComfyUI.</p></div>
+      <div class="cap"><i>06</i><b data-vi="Quản lý team" data-en="Team leadership">Quản lý team</b><p data-vi="Phân việc, duyệt thiết kế, hệ thống theo dõi và báo cáo công việc." data-en="Briefing, design review, work-tracking and reporting systems.">Phân việc, duyệt thiết kế, hệ thống theo dõi và báo cáo công việc.</p></div>
+    </div>
+
+    <div style="margin-top:clamp(90px,10vw,150px)">
+      <div class="eyebrow" data-vi="Kinh nghiệm" data-en="Experience">Kinh nghiệm</div>
+      <div class="timeline-x">
+        <div class="row">
+          <div class="yr todo">20XX — 2026</div>
+          <h4 data-vi="Trưởng phòng Thiết kế<small>Khangmedia</small>" data-en="Head of Design<small>Khangmedia</small>">Trưởng phòng Thiết kế<small>Khangmedia</small></h4>
+          <p data-vi="Dẫn dắt phòng thiết kế cho các chiến dịch bất động sản; xây dựng quy trình sản xuất hình ảnh ứng dụng AI và hệ thống theo dõi công việc cho team." data-en="Leads the design department for real estate campaigns; built an AI-powered visual production workflow and a work-tracking system for the team.">Dẫn dắt phòng thiết kế cho các chiến dịch bất động sản; xây dựng quy trình sản xuất hình ảnh ứng dụng AI và hệ thống theo dõi công việc cho team.</p>
+        </div>
+        <div class="row">
+          <div class="yr todo">20XX — 20XX</div>
+          <h4 class="todo" data-vi="Vị trí trước đây<small>Tên công ty</small>" data-en="Previous role<small>Company name</small>">Vị trí trước đây<small>Tên công ty</small></h4>
+          <p class="todo" data-vi="Mô tả ngắn công việc và thành tích nổi bật." data-en="Short description of the role and key achievements.">Mô tả ngắn công việc và thành tích nổi bật.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="marq" id="marq"></div>
+  <div class="wrap">
+    <div class="ctas">
+      <a href="mailto:email@example.com" class="btn primary mag todo" data-vi="Gửi email cho tôi" data-en="Email me">Gửi email cho tôi</a>
+      <a href="assets/CV-Tran-Gia-Khang.pdf" class="btn mag" download data-vi="Tải CV (PDF)" data-en="Download CV (PDF)">Tải CV (PDF)</a>
+    </div>
+    <div class="contact-grid">
+      <div class="todo"><span>Email</span>email@example.com</div>
+      <div class="todo"><span>Zalo / Phone</span>09xx xxx xxx</div>
+      <div class="todo"><span>LinkedIn</span>linkedin.com/in/…</div>
+      <div><span data-vi="Nơi làm việc" data-en="Based in">Nơi làm việc</span>TP. Hồ Chí Minh</div>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Trần Gia Khang</span>
+      <span data-vi="Mọi tác phẩm thuộc bản quyền của chủ đầu tư và đơn vị phân phối tương ứng." data-en="All works belong to their respective developers and distributors.">Mọi tác phẩm thuộc bản quyền của chủ đầu tư và đơn vị phân phối tương ứng.</span>
+    </div>
+  </footer>
+</section>
+
+<div class="lb" id="lb">
+  <div class="view" id="lbview"><img alt=""></div>
+  <div class="bar">
+    <div class="lbcap" id="lbcap"></div>
+    <div class="ctrl">
+      <button class="zb" id="lbzoom" aria-label="Zoom">⤢</button>
+      <button id="lbprev" aria-label="Previous">←</button>
+      <span class="ct" id="lbct"></span>
+      <button id="lbnext" aria-label="Next">→</button>
+      <button id="lbx" aria-label="Close">✕</button>
+    </div>
+  </div>
+  <div class="thumbs" id="lbthumbs"></div>
+</div>
+<div class="vmodal" id="vmodal"><video controls playsinline></video><button class="x" aria-label="Close">✕</button></div>
+
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+<script>
+const WORKS = [{"id":"w001","p":"legacy","t":"print","m":3,"vi":"Bìa leaflet Legacy 66","en":"Legacy 66 leaflet cover","w":448,"h":640},{"id":"w002","p":"legacy","t":"social","m":3,"vi":"“Di sản trong lòng di sản”: teaser","en":"“Heritage within heritage”: teaser","w":640,"h":640},{"id":"w003","p":"legacy","t":"social","m":3,"vi":"Chính thức nhận booking","en":"Booking officially open","w":640,"h":640},{"id":"w004","p":"legacy","t":"print","m":4,"vi":"Thư mời CEO Meeting","en":"CEO Meeting invitation","w":356,"h":640},{"id":"w005","p":"legacy","t":"print","m":4,"vi":"Thiệp mời lễ ký kết: Hào quang di sản","en":"Signing ceremony invitation","w":360,"h":640},{"id":"w006","p":"legacy","t":"social","m":4,"vi":"36 tiện ích đỉnh cao","en":"36 premium amenities","w":512,"h":640},{"id":"w007","p":"legacy","t":"social","m":4,"vi":"Tầm nhìn từ cú hích hạ tầng","en":"Vision from an infrastructure boost","w":640,"h":640},{"id":"w008","p":"legacy","t":"social","m":4,"vi":"Tài chính linh hoạt, chạm tay di sản","en":"Flexible finance, within reach","w":640,"h":640},{"id":"w009","p":"legacy","t":"social","m":4,"vi":"4 giá trị tăng trưởng bền vững","en":"4 drivers of lasting growth","w":517,"h":640},{"id":"w010","p":"legacy","t":"social","m":4,"vi":"2 mặt tiền, 2 dòng giá trị","en":"Two frontages, double the value","w":640,"h":512},{"id":"w011","p":"legacy","t":"social","m":4,"vi":"3 tầng đỗ xe giữa Chợ Lớn","en":"3 parking levels in Cho Lon","w":512,"h":640},{"id":"w012","p":"legacy","t":"social","m":4,"vi":"Cầu Bình Tiên mở lối phía Nam","en":"Binh Tien bridge opens the south","w":640,"h":402},{"id":"w013","p":"legacy","t":"social","m":4,"vi":"5 trải nghiệm chuẩn sống khác biệt","en":"5 signature living experiences","w":512,"h":640},{"id":"w014","p":"legacy","t":"social","m":4,"vi":"Khi con số nói lên giá trị","en":"When numbers speak for value","w":512,"h":640},{"id":"w015","p":"legacy","t":"social","m":4,"vi":"3 bảo chứng tài chính","en":"3 financial guarantees","w":512,"h":640},{"id":"w016","p":"legacy","t":"social","m":5,"vi":"Chợ Lớn đón sóng hạ tầng tỷ đô","en":"Cho Lon rides a billion-dollar wave","w":511,"h":640},{"id":"w017","p":"legacy","t":"social","m":5,"vi":"Sống tinh hoa trong từng đường nét","en":"Refinement in every line","w":640,"h":640},{"id":"w018","p":"legacy","t":"social","m":5,"vi":"Mở khóa 36 tiện ích","en":"Unlock 36 amenities","w":512,"h":640},{"id":"w019","p":"legacy","t":"social","m":6,"vi":"323 căn hộ độc bản","en":"323 signature residences","w":640,"h":533},{"id":"w020","p":"legacy","t":"social","m":6,"vi":"Mua 1 căn hộ, giữ 1 dòng tiền","en":"Buy one home, keep a cash flow","w":512,"h":640},{"id":"w021","p":"legacy","t":"social","m":6,"vi":"Chỉ còn 6 ngày: ưu đãi booking sớm","en":"6 days left: early-booking offer","w":480,"h":640},{"id":"w022","p":"legacy","t":"social","m":6,"vi":"Chính thức mở bán 20.06.2026","en":"Sales launch 20.06.2026","w":480,"h":640},{"id":"w023","p":"legacy","t":"social","m":6,"vi":"Sở hữu căn hộ độc bản","en":"Own a one-of-a-kind home","w":512,"h":640},{"id":"w024","p":"legacy","t":"social","m":6,"vi":"Hạ tầng hoàn thiện, biên độ gia tăng","en":"Infrastructure done, value up","w":512,"h":640},{"id":"w025","p":"legacy","t":"social","m":6,"vi":"Sản phẩm thật, giá trị thật","en":"Real product, real value","w":640,"h":640},{"id":"w026","p":"legacy","t":"social","m":6,"vi":"Chủ nhân xứng tầm","en":"Owners of distinction","w":512,"h":640},{"id":"w027","p":"legacy","t":"social","m":7,"vi":"Bảo chứng pháp lý, an tâm tích sản","en":"Legal assurance","w":640,"h":640},{"id":"w028","p":"legacy","t":"social","m":7,"vi":"Từ pháp lý trên giấy đến công trường","en":"From paperwork to construction site","w":512,"h":640},{"id":"w029","p":"legacy","t":"social","m":7,"vi":"Vị thế định danh, khẳng định đẳng cấp","en":"A defining address","w":427,"h":640},{"id":"w030","p":"legacy","t":"social","m":8,"vi":"Vị trí xác định vị thế","en":"Location defines status","w":438,"h":640},{"id":"w031","p":"legacy","t":"print","m":8,"vi":"Thư ngỏ Legacy 66","en":"Legacy 66 introduction letter","w":453,"h":640},{"id":"w032","p":"legacy","t":"social","m":8,"vi":"Chính sách khách hàng mua sỉ","en":"Bulk-buyer policy","w":427,"h":640},{"id":"w033","p":"legacy","t":"social","m":8,"vi":"Ưu đãi hot, chiết khấu đỉnh","en":"Hot deals, top discounts","w":480,"h":640},{"id":"w034","p":"legacy","t":"social","m":8,"vi":"Thanh khoản cao bất chấp thị trường","en":"High liquidity in any market","w":427,"h":640},{"id":"w035","p":"legacy","t":"print","m":8,"vi":"Mockup chứng nhận phân phối","en":"Distribution certificate mockup","w":427,"h":640},{"id":"w036","p":"legacy","t":"social","m":8,"vi":"Shophouse hay gửi tiết kiệm?","en":"Shophouse or savings account?","w":512,"h":640},{"id":"w037","p":"legacy","t":"social","m":9,"vi":"Khan hiếm mặt bằng thương mại Quận 5","en":"Retail space is scarce in District 5","w":640,"h":512},{"id":"w038","p":"legacy","t":"social","m":9,"vi":"Giải mã dòng tiền mỗi năm","en":"Decoding the yearly cash flow","w":480,"h":640},{"id":"w039","p":"legacy","t":"event","m":9,"vi":"LED chào mừng CĐT đến training","en":"Developer training welcome LED","w":640,"h":360},{"id":"w040","p":"legacy","t":"social","m":10,"vi":"Tài sản khan hiếm tại Chinatown lớn nhất","en":"A scarce asset in the largest Chinatown","w":480,"h":640},{"id":"w041","p":"legacy","t":"social","m":10,"vi":"Bát giác vàng: khi vị trí thành vị thế","en":"Golden octagon: location becomes status","w":480,"h":640},{"id":"w042","p":"legacy","t":"social","m":10,"vi":"Nâng cấp không gian sống","en":"Upgrade your living space","w":512,"h":640},{"id":"w043","p":"legacy","t":"social","m":10,"vi":"Sở hữu một phần Sài Gòn","en":"Own a piece of Saigon","w":480,"h":640},{"id":"w044","p":"legacy","t":"social","m":10,"vi":"Nhà rộng hơn, cuộc sống nhẹ hơn","en":"More space, lighter living","w":640,"h":640},{"id":"w045","p":"legacy","t":"social","m":10,"vi":"Khi di sản được đánh thức","en":"When heritage awakens","w":512,"h":640},{"id":"w046","p":"legacy","t":"social","m":10,"vi":"Song lộc giữa lòng di sản","en":"Double fortune at the heart of heritage","w":512,"h":640},{"id":"w047","p":"legacy","t":"social","m":10,"vi":"Hạ tầng kiến tạo giá trị","en":"Infrastructure that creates value","w":512,"h":640},{"id":"w048","p":"legacy","t":"social","m":11,"vi":"Giá trị đầu tư được bảo chứng","en":"Investment value, guaranteed","w":512,"h":640},{"id":"w049","p":"legacy","t":"social","m":11,"vi":"Tọa độ di sản đón cư dân quốc tế","en":"A heritage address for global residents","w":512,"h":640},{"id":"w050","p":"legacy","t":"social","m":11,"vi":"All in One","en":"All in One","w":512,"h":640},{"id":"w051","p":"legacy","t":"social","m":11,"vi":"Gần nơi làm việc, gần hơn với gia đình","en":"Close to work, closer to family","w":640,"h":640},{"id":"w052","p":"legacy","t":"social","m":11,"vi":"Đọc vị một tài sản tốt","en":"Reading a good asset","w":512,"h":640},{"id":"w053","p":"legacy","t":"social","m":11,"vi":"Tối ưu đòn bẩy, chủ động dòng tiền","en":"Optimise leverage, own your cash flow","w":512,"h":640},{"id":"w054","p":"legacy","t":"social","m":11,"vi":"Giữa vùng y tế sầm uất nhất thành phố","en":"In the city’s busiest medical hub","w":640,"h":640},{"id":"w055","p":"legacy","t":"social","m":12,"vi":"Nhà gần chỗ làm có lợi gì?","en":"Why live close to work?","w":640,"h":640},{"id":"w056","p":"legacy","t":"social","m":12,"vi":"An cư tại Legacy: ưu đãi ngành y","en":"Medical-professional offer","w":512,"h":640},{"id":"w057","p":"legacy","t":"social","m":12,"vi":"Chính sách dành cho y bác sĩ","en":"Policy for medical professionals","w":512,"h":640},{"id":"w058","p":"legacy","t":"social","m":12,"vi":"Hiểu nhu cầu lưu trú của người bệnh","en":"Understanding patients’ stay needs","w":640,"h":640},{"id":"w059","p":"legacy","t":"social","m":12,"vi":"Về nước chăm sóc sức khỏe","en":"Coming home for care","w":512,"h":640},{"id":"w060","p":"legacy","t":"social","m":12,"vi":"Sau mỗi ca trực, nhà nên là nơi gần nhất","en":"After every shift, home should be closest","w":640,"h":640},{"id":"w061","p":"gladia","t":"social","m":6,"vi":"Future First: bảng giá","en":"Future First: pricing visual","w":427,"h":640},{"id":"w062","p":"gladia","t":"print","m":6,"vi":"Thiệp mời khai trương căn hộ mẫu","en":"Show-unit opening invitation","w":376,"h":640},{"id":"w063","p":"gladia","t":"print","m":6,"vi":"Mockup chứng nhận phân phối","en":"Distribution certificate mockup","w":429,"h":640},{"id":"w064","p":"gladia","t":"social","m":10,"vi":"Tuổi thơ của con giữa thiên nhiên","en":"A childhood close to nature","w":512,"h":640},{"id":"w065","p":"gladia","t":"social","m":11,"vi":"Sống giữa một terrarium","en":"Living inside a terrarium","w":492,"h":640},{"id":"w066","p":"prive","t":"people","m":8,"vi":"Chiến dịch 30 ngày đêm","en":"30 days & nights sales sprint","w":457,"h":640},{"id":"w067","p":"prive","t":"social","m":10,"vi":"Trọn vẹn giữa hai nhịp sống","en":"Whole between two rhythms","w":480,"h":640},{"id":"w068","p":"prive","t":"social","m":10,"vi":"Vị thế bán đảo bên sông","en":"A riverside peninsula","w":640,"h":640},{"id":"w069","p":"prive","t":"social","m":11,"vi":"Đón dòng cư dân quốc tế","en":"Welcoming global residents","w":512,"h":640},{"id":"w070","p":"prive","t":"social","m":11,"vi":"Nghệ thuật tiếp đãi tại gia","en":"The art of home hospitality","w":640,"h":320},{"id":"w071","p":"skyline","t":"print","m":5,"vi":"Mockup chứng nhận đại lý chiến lược","en":"Strategic agency certificate mockup","w":427,"h":640},{"id":"w072","p":"skyline","t":"print","m":5,"vi":"Chứng nhận đối tác chiến lược","en":"Strategic partner certificate","w":453,"h":640},{"id":"w073","p":"skyline","t":"social","m":8,"vi":"Lựa chọn an cư thông minh cho con","en":"A smart home choice for the kids","w":512,"h":640},{"id":"w074","p":"skyline","t":"social","m":9,"vi":"Mua 1 tài sản, hưởng 2 nguồn lợi nhuận","en":"One asset, two income streams","w":512,"h":640},{"id":"w075","p":"phl","t":"people","m":2,"vi":"Một deal như ý, lộc vàng phú quý","en":"One deal, golden fortune","w":544,"h":640},{"id":"w076","p":"phl","t":"people","m":3,"vi":"Chiến dịch 30.04: Đánh nhanh, thưởng đậm","en":"30.04 sprint campaign","w":640,"h":360},{"id":"w077","p":"phl","t":"event","m":3,"vi":"Welcome on Board","en":"Welcome on Board","w":640,"h":360},{"id":"w078","p":"phl","t":"people","m":4,"vi":"Bứt phá thu nhập","en":"Break through your income","w":427,"h":640},{"id":"w079","p":"phl","t":"event","m":5,"vi":"Upgrade Inside: sinh hoạt đầu tuần","en":"Upgrade Inside: Monday kick-off","w":640,"h":360},{"id":"w080","p":"phl","t":"print","m":6,"vi":"Bìa kẹp hồ sơ nhận diện","en":"Branded folder mockup","w":480,"h":640},{"id":"w081","p":"phl","t":"people","m":7,"vi":"Chốt sàn tài sản: thi đua Legacy 66 nhịp 2","en":"Phase-2 sales contest","w":640,"h":360},{"id":"w082","p":"phl","t":"people","m":7,"vi":"Bứt phá thu nhập cuối năm","en":"Year-end income breakthrough","w":443,"h":640},{"id":"w083","p":"phl","t":"people","m":8,"vi":"Chiêu mộ chiến tướng di sản","en":"Recruiting heritage leaders","w":640,"h":640},{"id":"w084","p":"phl","t":"people","m":8,"vi":"Mở khóa thu nhập","en":"Unlock your income","w":480,"h":640},{"id":"w085","p":"phl","t":"brand","m":8,"vi":"Hệ sinh thái Phú Hoàng","en":"Company ecosystem","w":512,"h":640},{"id":"w086","p":"phl","t":"people","m":8,"vi":"30 Days Challenge","en":"30 Days Challenge","w":480,"h":640},{"id":"w087","p":"phl","t":"brand","m":8,"vi":"Quốc khánh 2.9: 81 năm","en":"National Day: 81 years","w":512,"h":640},{"id":"w088","p":"phl","t":"event","m":9,"vi":"LED lễ ký kết hợp tác đào tạo","en":"Training partnership signing LED","w":640,"h":360},{"id":"w089","p":"phl","t":"brand","m":10,"vi":"Ngày Doanh nhân Việt Nam","en":"Vietnamese Entrepreneurs’ Day","w":640,"h":640},{"id":"w090","p":"phl","t":"people","m":10,"vi":"Chốt deal hay, săn học bổng","en":"Close deals, win a scholarship","w":480,"h":640},{"id":"w091","p":"phl","t":"people","m":10,"vi":"Cover fanpage tuyển dụng","en":"Careers page cover","w":640,"h":243},{"id":"w092","p":"phl","t":"people","m":10,"vi":"Humans of Phú Hoàng Land","en":"Humans of Phu Hoang Land","w":640,"h":640},{"id":"w093","p":"phl","t":"event","m":10,"vi":"LED training The Gladia","en":"The Gladia training LED","w":640,"h":360},{"id":"w094","p":"phl","t":"brand","m":11,"vi":"Ngày Nhà giáo Việt Nam","en":"Vietnamese Teachers’ Day","w":512,"h":640},{"id":"w095","p":"phl","t":"people","m":11,"vi":"Sales giỏi cần gì ngoài bản lĩnh?","en":"What does a great salesperson need?","w":512,"h":640},{"id":"w096","p":"phl","t":"people","m":11,"vi":"What does a great salesperson need? (EN)","en":"English recruitment version","w":512,"h":640},{"id":"w097","p":"phl","t":"people","m":11,"vi":"Hợp lực 68: cùng viết tiếp di sản","en":"Unite 68: writing the legacy","w":512,"h":640},{"id":"w098","p":"phl","t":"people","m":11,"vi":"Hợp lực 66: coming soon","en":"Unite 66: coming soon","w":427,"h":640},{"id":"w099","p":"phl","t":"event","m":11,"vi":"LED Hợp lực 66","en":"Unite 66 LED screen","w":640,"h":360},{"id":"w100","p":"phl","t":"print","m":11,"vi":"Thiệp mời ra mắt chiến dịch","en":"Campaign launch invitation","w":427,"h":640},{"id":"w101","p":"phl","t":"brand","m":1,"vi":"Lịch nghỉ Tết Bính Ngọ 2026","en":"Lunar New Year 2026 notice","w":565,"h":640},{"id":"w102","p":"phl","t":"brand","m":12,"vi":"Merry Christmas 2026","en":"Merry Christmas 2026","w":480,"h":640}];
+const PROJECTS = {
+  legacy:{name:"Legacy 66",vi:"Căn hộ cao cấp · Chợ Lớn",en:"Premium residences · Cho Lon"},
+  gladia:{name:"Gladia Heights",vi:"Keppel × Khang Điền",en:"Keppel × Khang Dien"},
+  prive:{name:"The Privé",vi:"Căn hộ hạng sang",en:"Luxury residences"},
+  skyline:{name:"Green Skyline",vi:"TBS Land",en:"TBS Land"},
+  phl:{name:"Phú Hoàng Land",vi:"Tuyển dụng, nội bộ, lễ tết",en:"Recruitment, internal, holidays"}
+};
+const TYPES = {social:{vi:"Social",en:"Social"},print:{vi:"Ấn phẩm in",en:"Print"},event:{vi:"Sự kiện & LED",en:"Events & LED"},people:{vi:"Tuyển dụng & thi đua",en:"Recruitment & contests"},brand:{vi:"Lễ tết & nhận diện",en:"Holidays & identity"}};
+const UI = {
+  vi:{all:"Tất cả",allT:"Mọi loại",showing:(a,b)=>`Hiển thị ${a} / ${b} tác phẩm`,m:"T",view:"Xem",drag:"Kéo",play:"Phát",works:"tác phẩm",month:"Tháng"},
+  en:{all:"All projects",allT:"All types",showing:(a,b)=>`Showing ${a} of ${b} works`,m:"M",view:"View",drag:"Drag",play:"Play",works:"works",month:"Month"}
+};
+const LAYERS = [
+  {vi:"Nền chuyển sắc & họa tiết",en:"Gradient base & pattern"},
+  {vi:"Biểu tượng “66”",en:"The “66” mark"},
+  {vi:"Phối cảnh dự án (AI)",en:"Project render (AI)"},
+  {vi:"Metro 3A & chuyển động",en:"Metro 3A & motion"},
+  {vi:"Typography & logo",en:"Typography & logos"}
+];
+
+let lang = "vi";
+try { lang = localStorage.getItem("tgk-lang") || "vi"; } catch(e){}
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const T = w => w[lang];
+const src = (w,big)=>`assets/img/${w.id}${big?"":"-s"}.webp`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const touch = matchMedia("(hover: none)").matches;
+gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+if(!reduce){
+  lenis = new Lenis({lerp:.09, smoothWheel:true});
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+}
+document.addEventListener("click", e=>{
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const t = $(a.getAttribute("href")); if(!t) return;
+  e.preventDefault(); lenis ? lenis.scrollTo(t,{duration:1.4}) : t.scrollIntoView({behavior:"smooth"});
+});
+const lockScroll = on => { document.body.classList.toggle("locked",on); if(lenis) on?lenis.stop():lenis.start(); };
+
+/* ---------- cursor ---------- */
+const cur = $("#cursor"), curLbl = cur.querySelector("span");
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY},{passive:true});
+gsap.ticker.add(()=>{cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`});
+function cursorFor(el){
+  const k = el && el.closest("[data-cursor]")?.dataset.cursor;
+  if(!k){cur.classList.remove("big");return}
+  curLbl.textContent = UI[lang][k] || k; cur.classList.add("big");
+}
+document.addEventListener("pointerover",e=>cursorFor(e.target));
+
+/* ---------- i18n ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  $$("[data-vi]").forEach(el=>{ if(!el.classList.contains("split")) el.innerHTML = el.dataset[lang]; else splitText(el, el.dataset[lang]); });
+  $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  buildTimelineLabels(); buildLayersList(); buildProjects(); buildFilters(); renderGrid(false); buildMarquee();
+}
+$$(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("tgk-lang",lang)}catch(e){};applyLang();ScrollTrigger.refresh()});
+
+function splitText(el, html){
+  const tmp=document.createElement("div"); tmp.innerHTML=html; el.innerHTML="";
+  tmp.childNodes.forEach(n=>{
+    const isEm = n.nodeType===1; const words=(n.textContent).split(/(\s+)/);
+    words.forEach(w=>{
+      if(/^\s+$/.test(w)||!w){ el.appendChild(document.createTextNode(" ")); return; }
+      const o=document.createElement("span"); o.className="w";
+      const i=document.createElement(isEm?"em":"span"); i.textContent=w;
+      const inner=document.createElement("span"); inner.appendChild(i); o.appendChild(inner); el.appendChild(o);
+    });
+  });
+  if(el.dataset.revealed) return;
+  if(reduce) return;
+  gsap.set(el.querySelectorAll(".w>span"),{yPercent:110});
+  ScrollTrigger.create({trigger:el,start:"top 85%",once:true,onEnter:()=>{el.dataset.revealed=1;gsap.to(el.querySelectorAll(".w>span"),{yPercent:0,duration:1.1,ease:"expo.out",stagger:.06})}});
+}
+
+/* ---------- hero wall ---------- */
+(function(){
+  const wall=$("#wall"); const pool=WORKS.filter(w=>w.h>=w.w);
+  const cols = innerWidth<700?3:6;
+  for(let c=0;c<cols;c++){
+    const col=document.createElement("div"); col.className="col";
+    col.style.animationDuration = (50+c*7)+"s";
+    const picks=[]; for(let i=0;i<6;i++) picks.push(pool[(c*6+i*5+c)%pool.length]);
+    [...picks,...picks].forEach(w=>{const im=new Image(); im.src=src(w); im.alt=""; im.decoding="async"; col.appendChild(im)});
+    wall.appendChild(col);
+  }
+  if(!touch && !reduce) addEventListener("pointermove",e=>{
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    gsap.to(wall,{rotateX:18-y*6,rotateZ:-10+x*4,x:-x*40,y:-y*30,duration:1.6,ease:"power3.out",overwrite:"auto"});
+  });
+  gsap.to(wall,{yPercent:12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+})();
+
+/* ---------- explore (infinite drag canvas) ---------- */
+const Explore = (()=>{
+  const sec=$("#explore"), board=$("#board");
+  let tiles=[], colH=[], W=0, ox=0, oy=0, tx=0, ty=0, vx=0, vy=0, dragging=false, moved=0, sx=0, sy=0, active=false, auto=true;
+  function layout(){
+    board.innerHTML=""; tiles=[];
+    const cw = innerWidth<700?140:210, gap = innerWidth<700?12:20;
+    const cols = Math.max(10, Math.ceil((innerWidth+cw*2)/(cw+gap))+1);
+    colH = new Array(cols).fill(0);
+    const list = WORKS.slice().sort((a,b)=>((a.id.charCodeAt(3)*7+a.m*13)%17)-((b.id.charCodeAt(3)*7+b.m*13)%17));
+    let k=0;
+    const minH = innerHeight + 900;
+    for(let c=0;c<cols;c++){
+      while(colH[c] < minH){
+        const w=list[k++%list.length]; const h=Math.round(cw*w.h/w.w);
+        const el=document.createElement("div"); el.className="tile"; el.dataset.cursor="view"; el.dataset.id=w.id;
+        el.style.width=cw+"px"; el.style.height=h+"px";
+        const im=new Image(); im.src=src(w); im.alt=w.vi; im.loading="lazy"; im.decoding="async"; el.appendChild(im);
+        board.appendChild(el);
+        tiles.push({el,x:c*(cw+gap)+(c%2?0:0),y:colH[c]+(c%2?-cw*.45:0),c,h});
+        colH[c]+=h+gap;
+      }
+    }
+    W = cols*(cw+gap);
+    tiles.forEach(t=>t.cw=cw);
+  }
+  const mod=(a,n)=>((a%n)+n)%n;
+  function frame(){
+    if(!active) return;
+    if(!dragging){ tx+=vx; ty+=vy; vx*=.94; vy*=.94; if(auto){tx-=.35; ty-=.25;} }
+    ox+=(tx-ox)*.12; oy+=(ty-oy)*.12;
+    for(const t of tiles){
+      const x = mod(t.x+ox+t.cw, W)-t.cw;
+      const y = mod(t.y+oy+t.h, colH[t.c])-t.h;
+      t.el.style.transform=`translate3d(${x}px,${y}px,0)`;
+    }
+    requestAnimationFrame(frame);
+  }
+  sec.addEventListener("pointerdown",e=>{dragging=true;moved=0;auto=false;sx=e.clientX;sy=e.clientY;vx=vy=0;sec.classList.add("drag");sec.setPointerCapture(e.pointerId)});
+  sec.addEventListener("pointermove",e=>{
+    if(!dragging) return;
+    const dx=e.clientX-sx, dy=e.clientY-sy; sx=e.clientX; sy=e.clientY;
+    const k = e.pointerType==="touch" ? 1.4 : 1.2;
+    tx+=dx*k; if(e.pointerType!=="touch") ty+=dy*k; vx=dx*k; vy=e.pointerType!=="touch"?dy*k:0; moved+=Math.abs(dx)+Math.abs(dy);
+  });
+  const end=e=>{
+    if(!dragging) return; dragging=false; sec.classList.remove("drag");
+    if(moved<6){ const el=document.elementFromPoint(e.clientX,e.clientY)?.closest(".tile"); if(el){ const i=WORKS.findIndex(w=>w.id===el.dataset.id); openLB(WORKS, i); } }
+    setTimeout(()=>auto=true, 4000);
+  };
+  sec.addEventListener("pointerup",end); sec.addEventListener("pointercancel",()=>{dragging=false;sec.classList.remove("drag")});
+  new IntersectionObserver(es=>es.forEach(e=>{active=e.isIntersecting; if(active) requestAnimationFrame(frame)}),{rootMargin:"100px"}).observe(sec);
+  layout();
+  let rw=innerWidth; addEventListener("resize",()=>{ if(Math.abs(innerWidth-rw)>80){rw=innerWidth;layout()} });
+})();
+
+/* ---------- Legacy timeline ---------- */
+const LEG = WORKS.filter(w=>w.p==="legacy");
+function buildTimeline(){
+  const track=$("#track"); track.innerHTML="";
+  const months=[...new Set(LEG.map(w=>w.m))].sort((a,b)=>a-b);
+  months.forEach(m=>{
+    const g=document.createElement("div"); g.className="month";
+    const items=LEG.filter(w=>w.m===m);
+    g.innerHTML=`<div class="lbl"><b>${String(m).padStart(2,"0")}</b><span data-m="${m}" data-n="${items.length}"></span></div><div class="items"></div>`;
+    items.forEach(w=>{ const f=document.createElement("figure"); f.dataset.cursor="view"; f.innerHTML=`<img src="${src(w)}" alt="${w.vi}" loading="lazy" style="aspect-ratio:${w.w}/${w.h}">`; f.onclick=()=>openLB(LEG,LEG.indexOf(w)); g.querySelector(".items").appendChild(f); });
+    track.appendChild(g);
+  });
+  buildTimelineLabels();
+}
+function buildTimelineLabels(){ $$("#track .lbl span").forEach(s=>s.textContent=`${UI[lang].month} ${s.dataset.m} · ${s.dataset.n} ${UI[lang].works}`); }
+buildTimeline();
+
+/* ---------- layers ---------- */
+function buildLayersList(){ $("#llist").innerHTML = LAYERS.map((l,i)=>`<li data-i="${i}"><b>0${i+1}</b>${T(l)}</li>`).join(""); }
+(function(){
+  const st=$("#stack");
+  st.innerHTML = LAYERS.map((l,i)=>`<img class="plate" src="assets/layers/p${i}.webp" alt=""><span class="tag" style="top:${12+i*14}%">0${i+1} · <i data-l="${i}"></i></span>`).join("") + `<img class="final" src="assets/layers/final.webp" alt="Song lộc giữa lòng di sản">`;
+  buildLayersList();
+})();
+
+/* ---------- reel ---------- */
+$$(".vcard video").forEach(v=>{
+  new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}) } else v.pause(); }),{threshold:.25}).observe(v);
+});
+const vm=$("#vmodal"), vmv=vm.querySelector("video");
+$$(".vcard").forEach(c=>c.onclick=()=>{ vmv.src=c.dataset.film; vm.classList.add("open"); lockScroll(true); vmv.muted=false; vmv.play().catch(()=>{}); });
+const closeV=()=>{ vmv.pause(); vmv.removeAttribute("src"); vmv.load(); vm.classList.remove("open"); lockScroll(false); };
+vm.querySelector(".x").onclick=closeV; vm.onclick=e=>{ if(e.target===vm) closeV(); };
+
+/* ---------- projects list + peek ---------- */
+const peek=$("#peek");
+function buildProjects(){
+  const keys=Object.keys(PROJECTS);
+  $("#plist").innerHTML = keys.map((k,i)=>{ const n=WORKS.filter(w=>w.p===k).length; return `<div class="prow" data-p="${k}" data-cursor="view"><span class="n">0${i+1}</span><h3>${PROJECTS[k].name}</h3><span class="k">${T(PROJECTS[k])}</span><span class="c">${n}</span></div>`; }).join("");
+  $$(".prow").forEach(r=>{
+    const imgs=WORKS.filter(w=>w.p===r.dataset.p && w.h>=w.w).slice(0,6); let t=null, i=0;
+    r.onmouseenter=()=>{ peek.innerHTML=imgs.map(w=>`<img src="${src(w)}" alt="">`).join(""); peek.classList.add("on"); const ims=$$("img",peek); ims.forEach((m,j)=>m.style.opacity=j?0:1); i=0; t=setInterval(()=>{ ims[i].style.opacity=0; i=(i+1)%ims.length; ims[i].style.opacity=1; },550); };
+    r.onmouseleave=()=>{ peek.classList.remove("on"); clearInterval(t); };
+    r.onclick=()=>{ F.p=r.dataset.p; F.t=null; F.m=null; buildFilters(); renderGrid(true); const a=$("#archive"); lenis?lenis.scrollTo(a,{duration:1.4}):a.scrollIntoView({behavior:"smooth"}); };
+  });
+}
+let px=0,py=0; gsap.ticker.add(()=>{ px+=(mx+24-px)*.15; py+=(my-150-py)*.15; peek.style.transform=`translate(${px}px,${py}px) ${peek.classList.contains("on")?"scale(1)":"scale(.7)"}`; });
+
+/* ---------- archive ---------- */
+const F={p:null,t:null,m:null};
+const match=w=>(!F.p||w.p===F.p)&&(!F.t||w.t===F.t)&&(!F.m||w.m===F.m);
+function buildFilters(){
+  const cnt=(key,val)=>WORKS.filter(w=>w[key]===val && (key==="p"||!F.p||w.p===F.p)).length;
+  $("#fp").innerHTML = `<button data-k="p" data-v="" class="${!F.p?"on":""}">${UI[lang].all}<sup>${WORKS.length}</sup></button>` + Object.keys(PROJECTS).map(k=>`<button data-k="p" data-v="${k}" class="${F.p===k?"on":""}">${PROJECTS[k].name}<sup>${cnt("p",k)}</sup></button>`).join("");
+  $("#ft").innerHTML = `<button data-k="t" data-v="" class="${!F.t?"on":""}">${UI[lang].allT}</button>` + Object.keys(TYPES).map(k=>`<button data-k="t" data-v="${k}" class="${F.t===k?"on":""}">${T(TYPES[k])}<sup>${cnt("t",k)}</sup></button>`).join("");
+  const by=m=>WORKS.filter(w=>w.m===m&&(!F.p||w.p===F.p)&&(!F.t||w.t===F.t)).length;
+  const max=Math.max(1,...Array.from({length:12},(_,i)=>by(i+1)));
+  $("#fm").innerHTML = Array.from({length:12},(_,i)=>{ const n=by(i+1); return `<button data-k="m" data-v="${i+1}" class="${F.m===i+1?"on":""}" title="${n}"><i style="height:${Math.max(3,n/max*40)}px"></i>${UI[lang].m}${i+1}</button>`; }).join("");
+}
+$("#archive").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-k]"); if(!b) return;
+  const k=b.dataset.k; let v=b.dataset.v||null; if(k==="m") v=v?+v:null;
+  F[k] = (F[k]===v)?null:v; buildFilters(); renderGrid(true);
+});
+$("#greset").onclick=()=>{F.p=F.t=F.m=null;buildFilters();renderGrid(true)};
+function renderGrid(animate){
+  const g=$("#grid"); const list=WORKS.filter(match);
+  g.innerHTML = list.map(w=>`<figure data-id="${w.id}" data-cursor="view"><img src="${src(w)}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async" alt="${T(w)}"><figcaption><span>${PROJECTS[w.p].name} · ${String(w.m).padStart(2,"0")}/2026</span>${T(w)}</figcaption></figure>`).join("");
+  $("#gcount").textContent = UI[lang].showing(list.length, WORKS.length);
+  $$("figure",g).forEach((f,i)=>f.onclick=()=>openLB(list,i));
+  if(animate && !reduce) gsap.from($$("figure",g).slice(0,16),{opacity:0,y:40,duration:.8,ease:"expo.out",stagger:.035});
+  ScrollTrigger.refresh();
+}
+
+/* ---------- lightbox ---------- */
+const lb=$("#lb"), view=$("#lbview"), lbImg=view.querySelector("img");
+let LIST=[], idx=0, zoom=false;
+function openLB(list,i){ LIST=list; idx=i; zoom=false; view.classList.remove("zoom"); lb.classList.add("open"); lockScroll(true);
+  $("#lbthumbs").innerHTML = LIST.map((w,j)=>`<img src="${src(w)}" data-j="${j}" alt="">`).join(""); showLB(0); }
+function showLB(dir){
+  const w=LIST[idx]; setZoom(false);
+  if(dir && !reduce) gsap.fromTo(lbImg,{x:dir*60,opacity:0},{x:0,opacity:1,duration:.5,ease:"expo.out"});
+  lbImg.src=src(w,true); lbImg.alt=T(w);
+  $("#lbcap").innerHTML=`<b>${T(w)}</b><span>${PROJECTS[w.p].name} · ${T(TYPES[w.t])} · ${String(w.m).padStart(2,"0")}/2026</span>`;
+  $("#lbct").textContent=`${idx+1} / ${LIST.length}`;
+  $$("#lbthumbs img").forEach((m,j)=>m.classList.toggle("on",j===idx));
+  $(`#lbthumbs img[data-j="${idx}"]`)?.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  const n=LIST[(idx+1)%LIST.length]; new Image().src=src(n,true);
+}
+const step=d=>{ idx=(idx+d+LIST.length)%LIST.length; showLB(d) };
+const closeLB=()=>{ lb.classList.remove("open"); lockScroll(false); };
+function setZoom(on,e){
+  zoom=on; view.classList.toggle("zoom",on);
+  if(!on){ lbImg.style.transform=""; return; }
+  panTo(e);
+}
+function panTo(e){
+  const r=view.getBoundingClientRect(); const x=e?(e.clientX-r.left)/r.width:.5, y=e?(e.clientY-r.top)/r.height:.5;
+  lbImg.style.transform=`scale(2.4) translate(${(.5-x)*60}%,${(.5-y)*60}%)`;
+}
+$("#lbprev").onclick=()=>step(-1); $("#lbnext").onclick=()=>step(1); $("#lbx").onclick=closeLB;
+$("#lbzoom").onclick=()=>setZoom(!zoom);
+$("#lbthumbs").onclick=e=>{ const m=e.target.closest("img"); if(m){ const j=+m.dataset.j; const d=j>idx?1:-1; idx=j; showLB(d);} };
+let psx=0,psy=0,pdown=false;
+view.addEventListener("pointerdown",e=>{pdown=true;psx=e.clientX;psy=e.clientY});
+view.addEventListener("pointermove",e=>{ if(zoom && e.pointerType==="mouse") panTo(e); });
+view.addEventListener("pointerup",e=>{
+  if(!pdown) return; pdown=false;
+  const dx=e.clientX-psx, dy=e.clientY-psy;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy) && !zoom){ step(dx<0?1:-1); return; }
+  if(Math.abs(dy)>90 && !zoom && e.pointerType==="touch"){ closeLB(); return; }
+  if(Math.abs(dx)<6&&Math.abs(dy)<6){ if(e.target===lbImg) setZoom(!zoom,e); else if(!zoom) closeLB(); else setZoom(false); }
+});
+addEventListener("keydown",e=>{
+  if(vm.classList.contains("open") && e.key==="Escape") return closeV();
+  if(!lb.classList.contains("open")) return;
+  if(e.key==="Escape") closeLB(); if(e.key==="ArrowRight") step(1); if(e.key==="ArrowLeft") step(-1); if(e.key===" "){e.preventDefault();setZoom(!zoom)}
+});
+
+/* ---------- marquee ---------- */
+function buildMarquee(){
+  const txt = lang==="vi" ? ["Cùng tạo nên","điều đáng nhớ"] : ["Let's make","something memorable"];
+  const one = `<span>${txt[0]} <em>✦</em> <i style="font-style:italic;font-weight:300;color:var(--gold)">${txt[1]}</i> <em>✦</em></span>`;
+  $("#marq").innerHTML = one.repeat(4);
+}
+
+/* ---------- magnetic ---------- */
+if(!touch) $$(".mag").forEach(b=>{
+  b.addEventListener("pointermove",e=>{ const r=b.getBoundingClientRect(); gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.4,duration:.5,ease:"power3.out"}); });
+  b.addEventListener("pointerleave",()=>gsap.to(b,{x:0,y:0,duration:.8,ease:"elastic.out(1,.4)"}));
+});
+
+/* ---------- scroll animations ---------- */
+function setupScroll(){
+  gsap.to("#progress",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
+  const mm=gsap.matchMedia();
+  mm.add("(min-width:901px)",()=>{
+    const track=$("#track");
+    const dist=()=>track.scrollWidth-innerWidth;
+    gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#timeline",start:"top top",end:()=>"+="+dist(),pin:".pin",pinSpacing:true,scrub:.6,invalidateOnRefresh:true,
+      onUpdate:s=>gsap.set("#tlp",{scaleX:s.progress})}});
+  });
+  mm.add("(max-width:900px)",()=>{
+    const track=$("#track"); Object.assign(track.style,{width:"auto",overflowX:"auto",scrollbarWidth:"none"}); Object.assign(track.parentElement.style,{height:"auto",padding:"90px 0"}); $(".tl-progress").style.display="none";
+  });
+  /* layers */
+  const plates=$$("#stack .plate"), tags=$$("#stack .tag"), fin=$("#stack .final");
+  const tl=gsap.timeline({scrollTrigger:{trigger:"#layers",start:"top top",end:"+=2400",pin:"#layers .pin",scrub:.8,
+    onUpdate:s=>{ const i=Math.min(4,Math.floor(s.progress*1.6*5)); $$("#llist li").forEach((li,j)=>li.classList.toggle("on",j<=i && s.progress<.72)); }}});
+  gsap.set("#stack",{rotateX:0,rotateZ:0});
+  const sm=innerWidth<900;
+  tl.to("#stack",{rotateX:55,rotateZ:-28,scale:sm?.5:.58,y:0,duration:1,ease:"power2.inOut"},0)
+    .to(plates,{z:i=>(i-2)*(sm?95:150),duration:1,ease:"power2.inOut",stagger:.05},0)
+    .to(tags,{opacity:1,duration:.3,stagger:.08},.5)
+    .to({}, {duration:.6})
+    .to(tags,{opacity:0,duration:.2},">")
+    .to(plates,{z:0,duration:1,ease:"power2.inOut"},"<")
+    .to("#stack",{rotateX:0,rotateZ:0,scale:1,y:0,duration:1,ease:"power2.inOut"},"<")
+    .to(fin,{opacity:1,duration:.4},">-.2");
+  /* marquee */
+  gsap.to("#marq",{xPercent:-25,ease:"none",scrollTrigger:{trigger:"#contact",start:"top bottom",end:"bottom top",scrub:.5}});
+  /* hero stats */
+  $$("[data-count]").forEach(b=>{ const o={v:0}; gsap.to(o,{v:+b.dataset.count,duration:2.2,ease:"expo.out",delay:.9,onUpdate:()=>b.textContent=Math.round(o.v)+(b.dataset.count==="400"?"+":"")}); });
+  /* fade-up for caps/rows */
+  if(!reduce) $$(".cap,.row,.prow,.vcard").forEach(el=>gsap.from(el,{opacity:0,y:50,duration:1.1,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 90%",once:true}}));
+}
+function fillLayerTags(){ $$("#stack .tag i").forEach(i=>i.textContent=T(LAYERS[+i.dataset.l])); }
+
+/* ---------- boot ---------- */
+applyLang(); fillLayerTags();
+const _bl=buildLayersList; buildLayersList=function(){_bl();fillLayerTags()};
+(function boot(){
+  const imgs=[...$$("#wall img").slice(0,14), ...$$("#stack img")];
+  let done=0; const total=imgs.length; const o={v:0};
+  const upd=()=>{ gsap.to(o,{v:done/total*100,duration:.4,onUpdate:()=>{ $("#count").textContent=Math.round(o.v); $("#lbar").style.width=o.v+"%"; }}); };
+  imgs.forEach(im=>{ if(im.complete) {done++;} else { im.addEventListener("load",()=>{done++;upd()}); im.addEventListener("error",()=>{done++;upd()}); } });
+  upd();
+  const start=performance.now();
+  const go=()=>{
+    if(done<total && performance.now()-start<6000) return setTimeout(go,120);
+    gsap.to(o,{v:100,duration:.4,onUpdate:()=>{$("#count").textContent=Math.round(o.v);$("#lbar").style.width=o.v+"%"},onComplete:intro});
+  };
+  setTimeout(go, reduce?0:900);
+  function intro(){
+    const t=gsap.timeline();
+    t.to("#loader",{yPercent:-100,duration:1.1,ease:"expo.inOut"})
+     .set("#loader",{display:"none"});
+    if(!reduce){
+      t.from(".h-title .l1, .h-title .l2",{yPercent:110,opacity:0,duration:1.3,ease:"expo.out",stagger:.12},"-=.5")
+       .from(".h-eye,.h-lead,.stats,.scroll-hint",{opacity:0,y:24,duration:1,ease:"expo.out",stagger:.08},"-=1")
+       .from("#wall",{opacity:0,scale:1.15,duration:2,ease:"expo.out"},"-=1.6");
+    }
+    setupScroll();
+  }
+})();
+</script>
+</body>
+</html>
