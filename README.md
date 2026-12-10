@@ -21,7 +21,6 @@ Site tĩnh, chạy ngay trên GitHub Pages. Không cần cài đặt hay build g
 ## Cần điền trước khi đăng
 Những chỗ có **viền vàng nét đứt** là chỗ cần thay (xoá class `todo` khi đã điền):
 - Năm làm việc, vị trí và công ty trước đây (mục Kinh nghiệm)
-- Email, Zalo/điện thoại, LinkedIn
 - File CV: chép vào `assets/CV-Tran-Gia-Khang.pdf`
 
 ## Đưa lên GitHub Pages
