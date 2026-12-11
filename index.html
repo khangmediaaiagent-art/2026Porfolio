@@ -204,6 +204,13 @@ section{position:relative}
 .about{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,110px)}
 .about h2{font-size:clamp(44px,5.6vw,92px);margin-top:18px}
 .about .body p{font-size:18px;color:#cfc9bd;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);margin-top:70px;padding-top:40px;border-top:1px solid var(--line)}
+.kpis b{display:block;font-family:var(--serif);font-weight:500;letter-spacing:-.04em;font-size:clamp(56px,7vw,110px);line-height:1;color:var(--gold2)}
+.kpis b span{font:inherit;color:inherit;max-width:none;display:inline;margin:0}
+.kpis span{display:block;color:var(--muted);font-size:15px;margin-top:10px;max-width:340px}
+.row ul{list-style:none;color:var(--muted);font-size:15px}
+.row ul li{position:relative;padding-left:16px;margin-bottom:8px}
+.row ul li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:1px;background:var(--gold)}
 .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:70px}
 .cap{background:var(--bg);padding:30px;transition:background .4s}
 .cap:hover{background:#1a1916}
@@ -411,7 +418,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="eyebrow" data-vi="Dự án 2026" data-en="2026 projects">Dự án 2026</div>
         <h2 class="split" data-vi="Chọn một <em>dự án</em>" data-en="Pick a <em>project</em>">Chọn một <em>dự án</em></h2>
       </div>
-      <p data-vi="Rê chuột để xem trước, bấm để mở toàn bộ tác phẩm của dự án đó trong thư viện." data-en="Hover to preview, click to open all of that project's work in the archive.">Rê chuột để xem trước, bấm để mở toàn bộ tác phẩm của dự án đó trong thư viện.</p>
+      <p data-vi="Các dự án Phú Hoàng Land phân phối, phát triển và độc quyền, cùng hoạt động nội bộ của công ty. Rê chuột để xem trước, bấm để mở toàn bộ tác phẩm trong thư viện." data-en="Projects Phu Hoang Land distributes, develops or holds exclusively, plus the company&#x27;s internal activities. Hover to preview, click to open all the work in the archive.">Các dự án Phú Hoàng Land phân phối, phát triển và độc quyền, cùng hoạt động nội bộ của công ty. Rê chuột để xem trước, bấm để mở toàn bộ tác phẩm trong thư viện.</p>
     </div>
     <div class="plist" id="plist"></div>
   </div>
@@ -443,22 +450,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
            data-en="My strength is pairing campaign thinking with AI tools. I build prompt libraries, SOPs and AI image and video workflows so the whole team ships faster while staying on brand.">Thế mạnh của tôi là kết hợp tư duy chiến dịch với công cụ AI. Tôi xây dựng thư viện prompt, SOP và quy trình sản xuất hình ảnh, video bằng AI để cả team ra sản phẩm nhanh hơn mà vẫn đúng chuẩn thương hiệu.</p>
       </div>
     </div>
+    <div class="kpis">
+      <div><b>60+</b><span data-vi="dự án bất động sản dùng chung quy trình sản xuất do tôi thiết lập" data-en="real estate projects running on the production workflow I set up">dự án bất động sản dùng chung quy trình sản xuất do tôi thiết lập</span></div>
+      <div><b><span data-vi="Từ 0" data-en="From 0">Từ 0</span></b><span data-vi="tiếp quản, xây dựng và vận hành phòng thiết kế từ đầu" data-en="took over, built and ran the design department from scratch">tiếp quản, xây dựng và vận hành phòng thiết kế từ đầu</span></div>
+    </div>
     <div class="caps">
-      <div class="cap"><i>01</i><b data-vi="Key visual &amp; Social" data-en="Key visual &amp; Social">Key visual &amp; Social</b><p data-vi="Concept theo từng giai đoạn bán hàng, chuỗi bài theo chân dung khách hàng." data-en="Concepts for each sales phase, post series built around buyer personas.">Concept theo từng giai đoạn bán hàng, chuỗi bài theo chân dung khách hàng.</p></div>
-      <div class="cap"><i>02</i><b data-vi="Ấn phẩm in &amp; OOH" data-en="Print &amp; OOH">Ấn phẩm in &amp; OOH</b><p data-vi="Leaflet, tờ rơi, thư ngỏ, thiệp mời, standee, billboard tòa nhà." data-en="Leaflets, flyers, letters, invitations, standees, building billboards.">Leaflet, tờ rơi, thư ngỏ, thiệp mời, standee, billboard tòa nhà.</p></div>
-      <div class="cap"><i>03</i><b data-vi="Sự kiện &amp; LED" data-en="Events &amp; LED">Sự kiện &amp; LED</b><p data-vi="Booth, backdrop, màn LED cho kick-off, training, lễ ký kết." data-en="Booths, backdrops and LED screens for kick-offs, trainings, signings.">Booth, backdrop, màn LED cho kick-off, training, lễ ký kết.</p></div>
-      <div class="cap"><i>04</i><b data-vi="Employer branding" data-en="Employer branding">Employer branding</b><p data-vi="Tuyển dụng, thi đua, vinh danh, truyền thông nội bộ." data-en="Recruitment, sales contests, recognition, internal comms.">Tuyển dụng, thi đua, vinh danh, truyền thông nội bộ.</p></div>
-      <div class="cap"><i>05</i><b data-vi="AI workflow" data-en="AI workflow">AI workflow</b><p>Midjourney, Flux, Imagen, Magnific, Kling, Weavy, ComfyUI.</p></div>
-      <div class="cap"><i>06</i><b data-vi="Quản lý team" data-en="Team leadership">Quản lý team</b><p data-vi="Phân việc, duyệt thiết kế, hệ thống theo dõi và báo cáo công việc." data-en="Briefing, design review, work-tracking and reporting systems.">Phân việc, duyệt thiết kế, hệ thống theo dõi và báo cáo công việc.</p></div>
+      <div class="cap"><i>01</i><b data-vi="Key visual &amp;amp; Social" data-en="Key visual &amp;amp; Social">Key visual &amp; Social</b><p data-vi="Concept theo từng giai đoạn bán hàng, chuỗi bài theo chân dung khách hàng." data-en="Concepts for each sales phase, post series built around buyer personas.">Concept theo từng giai đoạn bán hàng, chuỗi bài theo chân dung khách hàng.</p></div>
+      <div class="cap"><i>02</i><b data-vi="Nhận diện thương hiệu" data-en="Brand identity">Nhận diện thương hiệu</b><p data-vi="Chủ trì và chuẩn hóa bộ nhận diện cho công ty và nhiều dự án quy mô hơn 1.000 căn hộ, nhất quán trên mọi kênh." data-en="Led and standardised identity systems for the company and projects of 1,000+ units, consistent across every channel.">Chủ trì và chuẩn hóa bộ nhận diện cho công ty và nhiều dự án quy mô hơn 1.000 căn hộ, nhất quán trên mọi kênh.</p></div>
+      <div class="cap"><i>03</i><b data-vi="Ấn phẩm in &amp;amp; OOH" data-en="Print &amp;amp; OOH">Ấn phẩm in &amp; OOH</b><p data-vi="Leaflet, brochure, tờ rơi, thiệp mời, standee, banner, billboard; tự chọn giấy, gia công và làm việc trực tiếp với nhà in." data-en="Leaflets, brochures, flyers, invitations, standees, banners, billboards; I spec paper and finishes and work directly with printers.">Leaflet, brochure, tờ rơi, thiệp mời, standee, banner, billboard; tự chọn giấy, gia công và làm việc trực tiếp với nhà in.</p></div>
+      <div class="cap"><i>04</i><b data-vi="Bao bì" data-en="Packaging">Bao bì</b><p data-vi="Thiết kế bao bì và nhận diện trong ngành dược, hồ sơ theo chuẩn cGMP, ISO 9001." data-en="Packaging and identity design in pharmaceuticals, documented to cGMP and ISO 9001.">Thiết kế bao bì và nhận diện trong ngành dược, hồ sơ theo chuẩn cGMP, ISO 9001.</p></div>
+      <div class="cap"><i>05</i><b data-vi="Multimedia" data-en="Multimedia">Multimedia</b><p data-vi="Ảnh, video, motion và ấn phẩm cho truyền thông đối ngoại lẫn nội bộ." data-en="Photo, video, motion and print for external and internal communications.">Ảnh, video, motion và ấn phẩm cho truyền thông đối ngoại lẫn nội bộ.</p></div>
+      <div class="cap"><i>06</i><b data-vi="Sự kiện &amp;amp; LED" data-en="Events &amp;amp; LED">Sự kiện &amp; LED</b><p data-vi="Lên ý tưởng và điều phối hình ảnh cho CEO Meeting, Kickoff, Mini Event, mở bán, ra mắt dự án." data-en="Concept and visual coordination for CEO meetings, kickoffs, mini events, sales and launch events.">Lên ý tưởng và điều phối hình ảnh cho CEO Meeting, Kickoff, Mini Event, mở bán, ra mắt dự án.</p></div>
+      <div class="cap"><i>07</i><b data-vi="Employer branding" data-en="Employer branding">Employer branding</b><p data-vi="Tuyển dụng, thi đua, vinh danh, truyền thông nội bộ." data-en="Recruitment, sales contests, recognition, internal comms.">Tuyển dụng, thi đua, vinh danh, truyền thông nội bộ.</p></div>
+      <div class="cap"><i>08</i><b data-vi="AI workflow" data-en="AI workflow">AI workflow</b><p data-vi="Tiên phong đưa Midjourney, Weavy, ComfyUI, Google AI Studio, Magnific, Kling vào quy trình, rút ngắn thời gian và giảm chi phí thuê ngoài." data-en="Pioneered Midjourney, Weavy, ComfyUI, Google AI Studio, Magnific and Kling in our workflow, cutting turnaround and outsourcing costs.">Tiên phong đưa Midjourney, Weavy, ComfyUI, Google AI Studio, Magnific, Kling vào quy trình, rút ngắn thời gian và giảm chi phí thuê ngoài.</p></div>
+      <div class="cap"><i>09</i><b data-vi="Quản lý team" data-en="Team leadership">Quản lý team</b><p data-vi="Phân việc, duyệt thiết kế, 100+ đầu việc mỗi tháng với các bộ phận, hệ thống theo dõi và báo cáo." data-en="Briefing, design review, 100+ cross-team tasks a month, work-tracking and reporting.">Phân việc, duyệt thiết kế, 100+ đầu việc mỗi tháng với các bộ phận, hệ thống theo dõi và báo cáo.</p></div>
     </div>
 
     <div style="margin-top:clamp(90px,10vw,150px)">
       <div class="eyebrow" data-vi="Kinh nghiệm · 10+ năm" data-en="Experience · 10+ years">Kinh nghiệm · 10+ năm</div>
       <div class="timeline-x">
         <div class="row">
-          <div class="yr" data-vi="Hiện tại" data-en="Present">Hiện tại</div>
-          <h4 data-vi="Trưởng phòng Sáng tạo &amp; Thương hiệu" data-en="Head of Creative &amp; Brand">Trưởng phòng Sáng tạo &amp; Thương hiệu</h4>
-          <p data-vi="Phụ trách định hướng sáng tạo và hình ảnh thương hiệu; dẫn dắt team thiết kế cho các chiến dịch bất động sản và xây dựng quy trình sản xuất hình ảnh ứng dụng AI." data-en="Leads creative direction and brand identity; heads the design team for real estate campaigns and built an AI-powered visual production workflow.">Phụ trách định hướng sáng tạo và hình ảnh thương hiệu; dẫn dắt team thiết kế cho các chiến dịch bất động sản và xây dựng quy trình sản xuất hình ảnh ứng dụng AI.</p>
+          <div class="yr" data-vi="11/2020 — Hiện tại" data-en="11/2020 — Present">11/2020 — Hiện tại</div>
+          <h4 data-vi="Trưởng phòng Sáng tạo &amp;amp; Thương hiệu&lt;small&gt;Phú Hoàng Land&lt;/small&gt;" data-en="Head of Creative &amp;amp; Brand&lt;small&gt;Phú Hoàng Land&lt;/small&gt;">Trưởng phòng Sáng tạo &amp; Thương hiệu<small>Phú Hoàng Land</small></h4>
+          <ul data-vi="&lt;li&gt;Tiếp quản, xây dựng và vận hành phòng thiết kế từ đầu; thiết lập quy trình sản xuất key visual, ấn phẩm, hạ tầng quảng cáo cho hơn 60 dự án công ty phân phối, phát triển và độc quyền.&lt;/li&gt;&lt;li&gt;Chủ trì và chuẩn hóa bộ nhận diện thương hiệu cho công ty và nhiều dự án quy mô hơn 1.000 căn hộ.&lt;/li&gt;&lt;li&gt;Phụ trách multimedia (ảnh, video, ấn phẩm in) cho truyền thông đối ngoại và nội bộ: 30–50 ấn phẩm, hơn 100 đầu việc mỗi tháng.&lt;/li&gt;&lt;li&gt;Lên ý tưởng, kế hoạch và điều phối hình ảnh sự kiện: CEO Meeting, Kickoff, Mini Event, mở bán, ra mắt dự án.&lt;/li&gt;&lt;li&gt;Tiên phong ứng dụng AI vào quy trình sản xuất poster, rút ngắn thời gian và giảm chi phí thuê ngoài.&lt;/li&gt;" data-en="&lt;li&gt;Took over, built and ran the design department from scratch; set up the production workflow for key visuals, print and advertising for 60+ projects the company distributes, develops or holds exclusively.&lt;/li&gt;&lt;li&gt;Led and standardised brand identity for the company and projects of 1,000+ units.&lt;/li&gt;&lt;li&gt;Run multimedia (photo, video, print) for external and internal comms: 30–50 pieces and 100+ tasks a month.&lt;/li&gt;&lt;li&gt;Concept, plan and coordinate visuals for CEO meetings, kickoffs, mini events, sales and launch events.&lt;/li&gt;&lt;li&gt;Pioneered AI in the poster workflow, cutting turnaround and outsourcing costs.&lt;/li&gt;"><li>Tiếp quản, xây dựng và vận hành phòng thiết kế từ đầu; thiết lập quy trình sản xuất key visual, ấn phẩm, hạ tầng quảng cáo cho hơn 60 dự án công ty phân phối, phát triển và độc quyền.</li><li>Chủ trì và chuẩn hóa bộ nhận diện thương hiệu cho công ty và nhiều dự án quy mô hơn 1.000 căn hộ.</li><li>Phụ trách multimedia (ảnh, video, ấn phẩm in) cho truyền thông đối ngoại và nội bộ: 30–50 ấn phẩm, hơn 100 đầu việc mỗi tháng.</li><li>Lên ý tưởng, kế hoạch và điều phối hình ảnh sự kiện: CEO Meeting, Kickoff, Mini Event, mở bán, ra mắt dự án.</li><li>Tiên phong ứng dụng AI vào quy trình sản xuất poster, rút ngắn thời gian và giảm chi phí thuê ngoài.</li></ul>
+        </div>
+        <div class="row">
+          <div class="yr" data-vi="11/2017 — 11/2020" data-en="11/2017 — 11/2020">11/2017 — 11/2020</div>
+          <h4 data-vi="Marketing Tổng hợp&lt;small&gt;Đất Xanh Miền Tây&lt;/small&gt;" data-en="Marketing Generalist&lt;small&gt;Đất Xanh Miền Tây&lt;/small&gt;">Marketing Tổng hợp<small>Đất Xanh Miền Tây</small></h4>
+          <ul data-vi="&lt;li&gt;Tiếp quản và vận hành toàn bộ marketing của chi nhánh Đồng Nai, độc lập với Tổng công ty.&lt;/li&gt;&lt;li&gt;Thiết kế và nhận diện thương hiệu cho công ty và các dự án; lập kế hoạch, chiến lược digital marketing.&lt;/li&gt;&lt;li&gt;Đàm phán với đối tác truyền thông; lên ý tưởng và điều phối sự kiện công ty.&lt;/li&gt;" data-en="&lt;li&gt;Took over and ran all marketing for the Dong Nai branch, independent of head office.&lt;/li&gt;&lt;li&gt;Design and brand identity for the company and its projects; digital marketing planning and strategy.&lt;/li&gt;&lt;li&gt;Negotiated with media partners; conceived and coordinated company events.&lt;/li&gt;"><li>Tiếp quản và vận hành toàn bộ marketing của chi nhánh Đồng Nai, độc lập với Tổng công ty.</li><li>Thiết kế và nhận diện thương hiệu cho công ty và các dự án; lập kế hoạch, chiến lược digital marketing.</li><li>Đàm phán với đối tác truyền thông; lên ý tưởng và điều phối sự kiện công ty.</li></ul>
+        </div>
+        <div class="row">
+          <div class="yr" data-vi="11/2013 — 11/2017" data-en="11/2013 — 11/2017">11/2013 — 11/2017</div>
+          <h4 data-vi="Trưởng nhóm Mua hàng&lt;small&gt;Dược phẩm E.B.C Giang Điền&lt;/small&gt;" data-en="Purchasing Team Lead&lt;small&gt;Dược phẩm E.B.C Giang Điền&lt;/small&gt;">Trưởng nhóm Mua hàng<small>Dược phẩm E.B.C Giang Điền</small></h4>
+          <ul data-vi="&lt;li&gt;Tham gia thiết kế bao bì và nhận diện thương hiệu sản phẩm.&lt;/li&gt;&lt;li&gt;Quản lý website công ty; thiết kế hình ảnh, banner, poster cho website.&lt;/li&gt;&lt;li&gt;Lập kế hoạch sản xuất, đàm phán nhà cung cấp; hồ sơ theo chuẩn cGMP, ISO 9001.&lt;/li&gt;" data-en="&lt;li&gt;Took part in packaging and brand identity design.&lt;/li&gt;&lt;li&gt;Managed the company website and designed its images, banners and posters.&lt;/li&gt;&lt;li&gt;Production planning and supplier negotiation; documentation to cGMP and ISO 9001.&lt;/li&gt;"><li>Tham gia thiết kế bao bì và nhận diện thương hiệu sản phẩm.</li><li>Quản lý website công ty; thiết kế hình ảnh, banner, poster cho website.</li><li>Lập kế hoạch sản xuất, đàm phán nhà cung cấp; hồ sơ theo chuẩn cGMP, ISO 9001.</li></ul>
         </div>
       </div>
     </div>
@@ -512,7 +536,7 @@ const PROJECTS = {
   gladia:{name:"Gladia Heights",vi:"Keppel × Khang Điền",en:"Keppel × Khang Dien"},
   prive:{name:"The Privé",vi:"Căn hộ hạng sang",en:"Luxury residences"},
   skyline:{name:"Green Skyline",vi:"TBS Land",en:"TBS Land"},
-  phl:{name:"Phú Hoàng Land",vi:"Tuyển dụng, nội bộ, lễ tết",en:"Recruitment, internal, holidays"}
+  phl:{name:"Phú Hoàng Land",vi:"Nội bộ: tuyển dụng, thi đua, lễ tết",en:"Internal: recruitment, contests, holidays"}
 };
 const TYPES = {social:{vi:"Social",en:"Social"},print:{vi:"Ấn phẩm in",en:"Print"},event:{vi:"Sự kiện & LED",en:"Events & LED"},people:{vi:"Tuyển dụng & thi đua",en:"Recruitment & contests"},brand:{vi:"Lễ tết & nhận diện",en:"Holidays & identity"}};
 const UI = {
